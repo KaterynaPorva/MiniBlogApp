@@ -1,0 +1,35 @@
+﻿@startuml CompositeStructure_Storage
+title Діаграма композитної структури - IBlogStorage "Матрьошка"
+
+skinparam componentStyle rectangle
+
+component "Система управління блогом" {
+    portin "CRUD Запити" as InputPort
+
+    component "DI Container: IBlogStorage" as DI {
+        
+        component "LoggingBlogStorageDecorator" as Decorator {
+            port "ILogger" as LogPort
+        }
+        
+        component "CachedBlogStorageProxy" as Proxy {
+            port "Cache" as CachePort
+        }
+        
+        component "ConcurrentBlogStorage" as BaseStorage {
+            port "In-Memory List" as DataPort
+        }
+        
+        InputPort --> Decorator : 1. Запит
+        Decorator --> Proxy : 2. Передача управління
+        Proxy --> BaseStorage : 3. Запит до бази (якщо немає в кеші)
+    }
+}
+
+note right of DI
+  Архітектура "Матрьошка":
+  Кожен шар реалізує IBlogStorage
+  та містить посилання на наступний.
+end note
+
+@enduml

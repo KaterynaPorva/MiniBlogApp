@@ -1,0 +1,54 @@
+﻿@startuml Package_Architecture
+title Діаграма пакетів (Package Diagram) - MiniBlogApp
+
+' Збільшуємо відступи між елементами по горизонталі та вертикалі
+skinparam nodesep 60
+skinparam ranksep 80
+
+package "UI Layer" {
+    package "MiniBlogApp.Pages" {
+        class IndexModel
+        class ViewPostModel
+        class CreatePostModel
+    }
+}
+
+package "Business Logic Layer" {
+    package "MiniBlogApp.Facades" {
+        class BlogFacade
+    }
+    package "MiniBlogApp.Services" {
+        class BlogStorage
+        class LoggerService
+        class BackupService
+    }
+    package "MiniBlogApp.Builders" {
+        class PostBuilder
+    }
+    package "MiniBlogApp.Strategies" {
+        class PostSortStrategy
+    }
+    package "MiniBlogApp.States" {
+        class DraftState
+        class PublishedState
+    }
+}
+
+package "Data & Infrastructure" {
+    package "MiniBlogApp.Models" {
+        class Post
+        class Comment
+        class Like
+    }
+    package "MiniBlogApp.Proxies" {
+        class CachedBlogStorageProxy
+    }
+}
+
+' Використовуємо down та up для напрямку стрілок, щоб розтягнути ієрархію
+"MiniBlogApp.Pages" ..down.> "MiniBlogApp.Facades" : використовує
+"MiniBlogApp.Facades" ..down.> "MiniBlogApp.Services" : координує
+"MiniBlogApp.Services" ..down.> "MiniBlogApp.Models" : маніпулює
+"MiniBlogApp.Proxies" ..up.|> "MiniBlogApp.Services" : реалізує інтерфейс
+"MiniBlogApp.States" ..down.> "MiniBlogApp.Models" : змінює поведінку
+@enduml

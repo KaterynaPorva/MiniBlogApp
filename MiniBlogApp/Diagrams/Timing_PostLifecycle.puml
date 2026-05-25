@@ -1,0 +1,35 @@
+﻿@startuml Timing_PostLifecycle
+' Масштабуємо діаграму по горизонталі, щоб текст не злипався
+scale 1 as 15 pixels
+
+title Діаграма часових інтервалів (Timing Diagram) - Життєвий цикл Post
+
+robust "Стан поста (Post.State)" as PS
+concise "Дії користувача" as User
+
+@0
+PS is Чернетка
+User is Створення
+
+@20
+PS is Чернетка
+User is Очікування
+
+@30
+PS is Модерація
+User is "SubmitForReview()"
+
+@50
+PS is Модерація
+User is Очікування
+
+@70
+PS is Опубліковано
+User is "Approve()"
+
+@100
+PS is Опубліковано
+User is Очікування
+
+highlight 30 to 70 : Процес перевірки
+@enduml
