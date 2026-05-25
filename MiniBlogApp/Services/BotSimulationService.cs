@@ -1,65 +1,107 @@
-﻿using Microsoft.Extensions.Hosting;
-using MiniBlogApp.Models;
-using System;
+﻿using System;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using MiniBlogApp.Models;
 
 namespace MiniBlogApp.Services
 {
-    /// <summary>
-    /// Фоновий сервіс, що імітує активність користувачів (ботів) у системі.
-    /// Працює в окремому потоці та періодично додає лайки/коментарі.
-    /// </summary>
     public class BotSimulationService : BackgroundService
     {
-        private readonly IBlogStorage _storage;
+        private readonly IServiceProvider _serviceProvider;
         private readonly Random _random = new Random();
 
-        // Отримуємо наше потокобезпечне сховище через Dependency Injection
-        public BotSimulationService(IBlogStorage storage)
+        // Використовуємо IServiceProvider, щоб безпечно діставати сервіси у фоновому потоці
+        public BotSimulationService(IServiceProvider serviceProvider)
         {
-            _storage = storage;
+            _serviceProvider = serviceProvider;
         }
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
-            // Цикл працюватиме, поки додаток не буде зупинено
+            // Даємо серверу 3 секунди на повний запуск перед тим, як боти почнуть діяти
+            await Task.Delay(3000, stoppingToken);
+
             while (!stoppingToken.IsCancellationRequested)
             {
-                // Імітуємо паузу між діями ботів (від 2 до 5 секунд)
+                using (var scope = _serviceProvider.CreateScope())
+                {
+                    // Отримуємо наше потокобезпечне сховище ("матрьошку")
+                    var storage = scope.ServiceProvider.GetRequiredService<IBlogStorage>();
+
+                    // 1. З ймовірністю 25% створюємо новий пост (іноді з математикою!)
+                    if (_random.Next(100) < 25)
+                    {
+                        CreateRandomPost(storage);
+                    }
+
+                    // 2. З ймовірністю 80% генеруємо спам-активність (лайки/коментарі)
+                    if (_random.Next(100) < 80)
+                    {
+                        SimulateActivity(storage);
+                    }
+                }
+
+                // Боти "сплять" від 2 до 5 секунд перед наступною дією
+                // (Для відео це ідеальна швидкість, щоб цифри швидко росли)
                 await Task.Delay(_random.Next(2000, 5000), stoppingToken);
+            }
+        }
 
-                var posts = _storage.GetAllPosts().ToList();
+        private void CreateRandomPost(IBlogStorage storage)
+        {
+            var postTypes = new[] { "звичайний", "математичний", "короткий" };
+            string type = postTypes[_random.Next(postTypes.Length)];
 
-                if (posts.Any())
-                {
-                    // Вибираємо випадковий пост
-                    var randomPost = posts[_random.Next(posts.Count)];
+            Post newPost = new Post
+            {
+                Author = $"Bot_{_random.Next(1, 100)}",
+                CreatedAt = DateTime.Now
+            };
 
-                    // Випадково вирішуємо: додати лайк чи коментар (50/50)
-                    if (_random.NextDouble() > 0.5)
-                    {
-                        var botName = $"BotLiker_{_random.Next(1, 1000)}";
-                        _storage.AddLike(randomPost.Id, botName);
-                    }
-                    else
-                    {
-                        var botName = $"BotCommenter_{_random.Next(1, 1000)}";
-                        _storage.AddComment(randomPost.Id, botName, "Це автоматично згенерований коментар з фонового потоку!");
-                    }
-                }
-                else
-                {
-                    // Якщо блог порожній, бот створює перший пост
-                    var botPost = new Post
-                    {
-                        Title = "Привіт від Симулятора!",
-                        Content = "Цей пост був автоматично створений фоновим потоком `BotSimulationService`.",
-                        Author = "SystemBot"
-                    };
-                    _storage.AddPost(botPost);
-                }
+            if (type == "математичний")
+            {
+                newPost.Title = "Математична задача від Бота 🤖";
+                newPost.Content = "Спробуйте розв'язати це завдання з підготовки до НМТ:\n\nОбчисліть інтеграл: $$\\int_0^2 x^2 dx$$\n\nАбо просто знайдіть дискримінант: $D = b^2 - 4ac$.";
+            }
+            else if (type == "звичайний")
+            {
+                newPost.Title = $"Цікавий факт №{_random.Next(1000, 9999)}";
+                newPost.Content = "Привіт! Це автоматично згенерований пост. Моє завдання — перевіряти систему на стабільність під час паралельних записів! 🚀";
+            }
+            else
+            {
+                newPost.Title = "Просто тест";
+                newPost.Content = "Перевірка зв'язку.";
+            }
+
+            storage.AddPost(newPost);
+        }
+
+        private void SimulateActivity(IBlogStorage storage)
+        {
+            // Беремо всі існуючі пости
+            var posts = storage.GetAllPosts().ToList();
+            if (!posts.Any()) return;
+
+            // Вибираємо випадковий пост для атаки лайками та коментарями
+            var randomPost = posts[_random.Next(posts.Count)];
+
+            // Бот ставить лайк
+            if (_random.Next(100) < 70) // 70% ймовірність
+            {
+                storage.AddLike(randomPost.Id, $"LikerBot_{_random.Next(1, 999)}");
+            }
+
+            // Бот пише коментар
+            if (_random.Next(100) < 50) // 50% ймовірність
+            {
+                var comments = new[] { "Дуже цікаво!", "Згоден на 100%", "Супер пост 🔥", "Не зрозумів формулу :(" };
+                string randomComment = comments[_random.Next(comments.Length)];
+
+                storage.AddComment(randomPost.Id, $"CommentBot_{_random.Next(1, 999)}", randomComment);
             }
         }
     }
