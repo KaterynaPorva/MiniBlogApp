@@ -36,5 +36,6 @@ var searchData=
   ['createlog_33',['createlog',['../classMiniBlogApp_1_1Factories_1_1CommentLogFactory.html#a4f9ca6a985531b8f435ef4ad3cc8cb64',1,'MiniBlogApp.Factories.CommentLogFactory.CreateLog()'],['../classMiniBlogApp_1_1Factories_1_1LikeLogFactory.html#a182fb0a96d5dbcadfe4be6a90b424995',1,'MiniBlogApp.Factories.LikeLogFactory.CreateLog()'],['../classMiniBlogApp_1_1Factories_1_1LogFactory.html#a603ba794cb5aa3a97aae2f9503dab69f',1,'MiniBlogApp.Factories.LogFactory.CreateLog()'],['../classMiniBlogApp_1_1Factories_1_1PostLogFactory.html#a414a18bd7e84da152f3dd53820055385',1,'MiniBlogApp.Factories.PostLogFactory.CreateLog()']]],
   ['createpost_2ecshtml_2ecs_34',['CreatePost.cshtml.cs',['../CreatePost_8cshtml_8cs.html',1,'']]],
   ['createpostmodel_35',['createpostmodel',['../classMiniBlogApp_1_1Pages_1_1CreatePostModel.html',1,'MiniBlogApp.Pages.CreatePostModel'],['../classMiniBlogApp_1_1Pages_1_1CreatePostModel.html#a6e9c790937b8c5a5126a1b30a47656a1',1,'MiniBlogApp.Pages.CreatePostModel.CreatePostModel()']]],
-  ['currentpage_36',['CurrentPage',['../classMiniBlogApp_1_1Pages_1_1IndexModel.html#a596283f75684e6f3497ca8eac1d067f8',1,'MiniBlogApp::Pages::IndexModel']]]
+  ['createrandompost_36',['CreateRandomPost',['../classMiniBlogApp_1_1Services_1_1BotSimulationService.html#ad02ffe5791d68820fe03acc96d82d5a9',1,'MiniBlogApp::Services::BotSimulationService']]],
+  ['currentpage_37',['CurrentPage',['../classMiniBlogApp_1_1Pages_1_1IndexModel.html#a596283f75684e6f3497ca8eac1d067f8',1,'MiniBlogApp::Pages::IndexModel']]]
 ];

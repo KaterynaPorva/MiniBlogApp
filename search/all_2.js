@@ -23,7 +23,7 @@ var searchData=
   ['bloguser_20',['BlogUser',['../classMiniBlogApp_1_1Models_1_1BlogUser.html',1,'MiniBlogApp::Models']]],
   ['bloguser_2ecs_21',['BlogUser.cs',['../BlogUser_8cs.html',1,'']]],
   ['bob_22',['Bob',['../classMiniBlogApp_1_1Tests_1_1ServiceTests_1_1BlogStorageAdvancedTests.html#adf7ce1dcc81bd2dcaa6da47963349307',1,'MiniBlogApp::Tests::ServiceTests::BlogStorageAdvancedTests']]],
-  ['botsimulationservice_23',['botsimulationservice',['../classMiniBlogApp_1_1Services_1_1BotSimulationService.html',1,'MiniBlogApp.Services.BotSimulationService'],['../classMiniBlogApp_1_1Services_1_1BotSimulationService.html#a7e8214548509d7befed91054a7db4127',1,'MiniBlogApp.Services.BotSimulationService.BotSimulationService()']]],
+  ['botsimulationservice_23',['botsimulationservice',['../classMiniBlogApp_1_1Services_1_1BotSimulationService.html',1,'MiniBlogApp.Services.BotSimulationService'],['../classMiniBlogApp_1_1Services_1_1BotSimulationService.html#ac3938dfedc97452cb1418be544cce66e',1,'MiniBlogApp.Services.BotSimulationService.BotSimulationService()']]],
   ['botsimulationservice_2ecs_24',['BotSimulationService.cs',['../BotSimulationService_8cs.html',1,'']]],
   ['build_25',['build',['../interfaceMiniBlogApp_1_1Builders_1_1IPostBuilder.html#a514db69ac0d737808d51f07e97828804',1,'MiniBlogApp.Builders.IPostBuilder.Build()'],['../classMiniBlogApp_1_1Builders_1_1PostBuilder.html#a2b43cb931827eb962dcdcfa1e0599e90',1,'MiniBlogApp.Builders.PostBuilder.Build()']]],
   ['builder_26',['builder',['../Program_8cs.html#a2f78352277081c620fd4cf92a5ce15e5',1,'Program.cs']]]
