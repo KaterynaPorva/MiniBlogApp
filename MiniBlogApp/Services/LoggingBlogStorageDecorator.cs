@@ -53,9 +53,12 @@ namespace MiniBlogApp.Services
          */
         public void AddLike(int postId, string username)
         {
+            var likesBefore = _innerStorage.GetPostById(postId)?.Likes.Count ?? 0;
             _innerStorage.AddLike(postId, username);
             var post = _innerStorage.GetPostById(postId);
-            if (post != null)
+
+            // Логуємо лише справді новий лайк: повторний лайк того ж користувача сховище ігнорує
+            if (post != null && post.Likes.Count > likesBefore)
             {
                 // ПАТЕРН FACTORY METHOD
                 LogFactory factory = new LikeLogFactory();
