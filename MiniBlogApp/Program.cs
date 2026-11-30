@@ -6,6 +6,9 @@ using MiniBlogApp.Builders;
 using MiniBlogApp.Facades;
 using MiniBlogApp.Observers;
 using MiniBlogApp.Proxies;
+using MiniBlogApp.Moderation;
+using Anthropic;
+using Microsoft.Extensions.Options;
 using System;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -45,8 +48,48 @@ builder.Services.AddSingleton<IBlogStorage>(provider =>
 
     // Крок 3: Обгортаємо Proxy у ДЕКОРАТОР для логування
     var logger = provider.GetRequiredService<IActivityLogger>();
-    return new LoggingBlogStorageDecorator(cachedStorage, logger);
+    var loggingStorage = new LoggingBlogStorageDecorator(cachedStorage, logger);
+
+    // Крок 4: Зовнішній ДЕКОРАТОР — нові й відредаговані пости йдуть на AI-модерацію
+    return new ModeratingBlogStorageDecorator(loggingStorage, provider.GetRequiredService<ModerationQueue>());
 });
+
+// =======================
+// 🤖 AI-МОДЕРАЦІЯ (LLM + fallback на правила)
+// =======================
+builder.Services.Configure<ModerationOptions>(builder.Configuration.GetSection("Ai:Moderation"));
+builder.Services.AddSingleton<ModerationQueue>();
+builder.Services.AddSingleton<KeywordContentModerator>();
+builder.Services.AddSingleton<IContentModerator>(provider =>
+{
+    var options = provider.GetRequiredService<IOptions<ModerationOptions>>().Value;
+    var keywords = provider.GetRequiredService<KeywordContentModerator>();
+    var log = provider.GetRequiredService<ILoggerFactory>().CreateLogger("Moderation");
+
+    // Ключ: dotnet user-secrets set "Anthropic:ApiKey" "..." або змінна середовища ANTHROPIC_API_KEY
+    var apiKey = builder.Configuration["Anthropic:ApiKey"] ?? Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY");
+    if (!options.UseLlm || string.IsNullOrWhiteSpace(apiKey))
+    {
+        log.LogWarning("LLM-модерацію вимкнено або немає API-ключа — працює модерація за правилами");
+        return keywords;
+    }
+
+    var client = new AnthropicClient
+    {
+        ApiKey = apiKey,
+        MaxRetries = options.MaxRetries,
+        Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds),
+    };
+    log.LogInformation("LLM-модерація увімкнена, модель {Model}", options.Model);
+
+    return new ResilientContentModerator(
+        new ClaudeContentModerator(client, options.Model),
+        keywords,
+        TimeSpan.FromSeconds(options.TimeoutSeconds),
+        provider.GetRequiredService<ILogger<ResilientContentModerator>>());
+});
+builder.Services.AddSingleton<PostModerationProcessor>();
+builder.Services.AddHostedService<ModerationBackgroundService>();
 
 // ✅ НОВИЙ СЕРВІС: Експорт та імпорт даних (бекапи)
 builder.Services.AddTransient<BackupService>();

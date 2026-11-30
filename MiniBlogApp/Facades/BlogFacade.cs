@@ -30,7 +30,8 @@ namespace MiniBlogApp.Facades
         {
             // 1. Отримуємо відсортовані пости зі сховища (через Proxy та Decorator)
             // Тут використовується патерн Strategy
-            var posts = _blogStorage.GetAllPosts(strategy);
+            // У стрічку потрапляють лише пости, що пройшли модерацію
+            var posts = _blogStorage.GetAllPosts(strategy).Where(p => p.IsVisibleInFeed);
 
             // 2. Якщо користувач ввів запит — фільтруємо результат
             if (!string.IsNullOrWhiteSpace(searchQuery))
@@ -66,6 +67,8 @@ namespace MiniBlogApp.Facades
                 CreatedAt = post.CreatedAt,
                 Likes = post.Likes,
                 Comments = post.Comments,
+                State = post.State,
+                Moderation = post.Moderation,
                 Content = _markdownParser.Parse(post.Content)
             };
 

@@ -88,6 +88,19 @@
             padding: 0;
         }
 
+    .moderation-status {
+        margin: 4px 0 10px;
+        font-size: 0.9em;
+    }
+
+    .verdict-ok {
+        color: #2e7d32;
+    }
+
+    .verdict-rejected {
+        color: #c62828;
+    }
+
     p.no-posts {
         text-align: center;
         font-weight: bold;
@@ -112,6 +125,15 @@
         {
             <div class="post-card">
                 <h3>@post.Title</h3>
+                <div class="moderation-status">
+                    <strong>@post.GetCurrentStatus()</strong>
+                    @if (post.Moderation is { } verdict)
+                    {
+                        <span class="@(verdict.Approved ? "verdict-ok" : "verdict-rejected")">
+                            — @verdict.Reason <small>(@verdict.Source)</small>
+                        </span>
+                    }
+                </div>
 
                 <div class="post-content">
                     @Html.Raw(Markdown.ToHtml(post.Content ?? ""))
