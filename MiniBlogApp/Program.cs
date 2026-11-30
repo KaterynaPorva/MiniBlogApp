@@ -7,9 +7,14 @@ using MiniBlogApp.Facades;
 using MiniBlogApp.Observers;
 using MiniBlogApp.Proxies;
 using MiniBlogApp.Moderation;
+using MiniBlogApp.Mcp;
 using Anthropic;
 using Microsoft.Extensions.Options;
+using ModelContextProtocol;
 using System;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Unicode;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -91,6 +96,18 @@ builder.Services.AddSingleton<IContentModerator>(provider =>
 builder.Services.AddSingleton<PostModerationProcessor>();
 builder.Services.AddHostedService<ModerationBackgroundService>();
 
+// =======================
+// 🔌 MCP-СЕРВЕР (дані блогу для AI-асистентів: Claude Desktop, Claude Code, ...)
+// =======================
+builder.Services
+    .AddMcpServer()
+    .WithHttpTransport(options => options.Stateless = true)
+    // Кирилиця без \uXXXX-екранування: відповіді коротші й дешевші в токенах для асистента
+    .WithTools<BlogMcpTools>(new JsonSerializerOptions(McpJsonUtilities.DefaultOptions)
+    {
+        Encoder = JavaScriptEncoder.Create(UnicodeRanges.All),
+    });
+
 // ✅ НОВИЙ СЕРВІС: Експорт та імпорт даних (бекапи)
 builder.Services.AddTransient<BackupService>();
 
@@ -136,5 +153,21 @@ app.UseAuthorization();
 app.UseNToastNotify();
 
 app.MapRazorPages();
+
+// MCP-ендпоінт. Якщо задано Mcp:AuthToken — вимагаємо заголовок "Authorization: Bearer <token>".
+var mcpToken = app.Configuration["Mcp:AuthToken"];
+if (string.IsNullOrEmpty(mcpToken) && !app.Environment.IsDevelopment())
+{
+    app.Logger.LogWarning("Mcp:AuthToken не задано — MCP-ендпоінт /mcp відкритий без авторизації");
+}
+app.MapMcp("/mcp").AddEndpointFilter(async (context, next) =>
+{
+    if (!string.IsNullOrEmpty(mcpToken) &&
+        !McpAuth.IsAuthorized(context.HttpContext.Request.Headers.Authorization.ToString(), mcpToken))
+    {
+        return Results.Unauthorized();
+    }
+    return await next(context);
+});
 
 app.Run();
