@@ -20,7 +20,9 @@ namespace MiniBlogApp.Builders
         public void Reset()
         {
             _post = new Post();
-            _post.CreatedAt = DateTime.UtcNow; // Встановлюємо дату за замовчуванням
+            // Місцевий час, як і в решті застосунку (боти, сховище, журнал),
+            // інакше пости користувачів сортуються як «старіші» за пости ботів
+            _post.CreatedAt = DateTime.Now;
         }
 
         public IPostBuilder SetTitle(string title)

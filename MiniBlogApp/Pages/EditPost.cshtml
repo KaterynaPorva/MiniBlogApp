@@ -1,134 +1,53 @@
 ﻿@page
 @model MiniBlogApp.Pages.EditPostModel
 @{
-    Layout = "_Layout";
-    ViewData["Title"] = "Редагувати пост";
+    ViewData["Title"] = "Редагування поста";
 }
 
-<link rel="stylesheet" href="https://unpkg.com/easymde/dist/easymde.min.css">
+@section Head {
+    <link rel="stylesheet" href="https://unpkg.com/easymde/dist/easymde.min.css">
+}
 
-<style>
-    body {
-        background-color: #5C4033;
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        width: 100%;
-    }
+<div class="mb-narrow">
+    <a class="mb-back" asp-page="/MyPosts">← До моїх постів</a>
 
-    .posts-container {
-        max-width: 800px;
-        margin: 100px auto;
-        padding: 30px;
-        background-color: #ffffff;
-        border-radius: 20px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        color: #333;
-    }
-
-    h2 {
-        text-align: center;
-        margin-bottom: 30px;
-    }
-
-    .links {
-        text-align: center;
-        margin-bottom: 20px;
-    }
-
-        .links a {
-            color: #5C4033;
-            text-decoration: none;
-            font-weight: bold;
-            margin: 0 10px;
-        }
-
-            .links a:hover {
-                text-decoration: underline;
-            }
-
-    label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: bold;
-    }
-
-    input[type="text"],
-    textarea {
-        width: 100%;
-        padding: 10px 20px;
-        margin-bottom: 20px;
-        border: 1px solid #ccc;
-        border-radius: 25px;
-        box-sizing: border-box;
-        font-size: 16px;
-    }
-
-    textarea {
-        resize: vertical;
-    }
-
-    .btn-submit {
-        background-color: #f5f5dc; 
-        color: #333;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 25px;
-        width: 100%;
-        font-weight: bold;
-        cursor: pointer;
-        transition: background-color 0.3s;
-        font-size: 16px;
-    }
-
-        .btn-submit:hover {
-            background-color: #e0dcb5; 
-        }
-
-    .EasyMDEContainer .CodeMirror {
-        border-radius: 15px;
-        border-color: #ccc;
-    }
-    .EasyMDEContainer .editor-toolbar {
-        border-radius: 15px 15px 0 0;
-        border-color: #ccc;
-        background-color: #f9f9f9;
-    }
-</style>
-
-<div class="posts-container">
-    <h2>Редагувати пост</h2>
-
-    <div class="links">
-        <a href="/Index">⬅ На головну</a>
-        <a href="/MyPosts">Мої пости</a>
+    <div class="mb-page-head">
+        <div>
+            <h1>Редагування поста</h1>
+            <p>Після збереження змінений пост знову пройде модерацію.</p>
+        </div>
     </div>
 
-    <form method="post">
+    <form method="post" class="mb-card">
         <input type="hidden" asp-for="Id" />
 
-        <div>
-            <label>Заголовок:</label>
-            <input type="text" asp-for="Title" />
+        <div class="mb-field">
+            <label class="mb-label" asp-for="Title">Заголовок</label>
+            <input class="mb-input" type="text" asp-for="Title" autocomplete="off" />
         </div>
 
-        <div>
-            <label>Контент:</label>
-            <textarea asp-for="PostContent" rows="10"></textarea>
+        <div class="mb-field">
+            <label class="mb-label" asp-for="PostContent">Текст</label>
+            <textarea asp-for="PostContent" rows="10" class="mb-textarea"></textarea>
         </div>
 
-        <button type="submit" class="btn-submit">Зберегти зміни</button>
+        <div class="d-flex justify-content-end gap-2">
+            <a class="mb-btn mb-btn-ghost" asp-page="/MyPosts">Скасувати</a>
+            <button type="submit" class="mb-btn mb-btn-primary">Зберегти зміни</button>
+        </div>
     </form>
 </div>
 
 @section Scripts {
     <script src="https://unpkg.com/easymde/dist/easymde.min.js"></script>
     <script>
-        // Ініціалізуємо редактор, прив'язуючись до поля PostContent
-        const easyMDE = new EasyMDE({
-            element: document.getElementById('PostContent'),
-            spellChecker: false, // Вимикаємо англійський спелчекер
-            placeholder: "Внесіть зміни у ваш текст тут..."
+        document.addEventListener("DOMContentLoaded", function () {
+            new EasyMDE({
+                element: document.getElementById("PostContent"),
+                spellChecker: false,
+                status: ["lines", "words"],
+                placeholder: "Внесіть зміни у ваш текст тут..."
+            });
         });
     </script>
 }

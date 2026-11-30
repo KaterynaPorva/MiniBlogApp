@@ -6,7 +6,15 @@ using MiniBlogApp.Builders;
 using MiniBlogApp.Facades;
 using MiniBlogApp.Observers;
 using MiniBlogApp.Proxies;
+using MiniBlogApp.Moderation;
+using MiniBlogApp.Mcp;
+using Anthropic;
+using Microsoft.Extensions.Options;
+using ModelContextProtocol;
 using System;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Unicode;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -45,8 +53,60 @@ builder.Services.AddSingleton<IBlogStorage>(provider =>
 
     // Крок 3: Обгортаємо Proxy у ДЕКОРАТОР для логування
     var logger = provider.GetRequiredService<IActivityLogger>();
-    return new LoggingBlogStorageDecorator(cachedStorage, logger);
+    var loggingStorage = new LoggingBlogStorageDecorator(cachedStorage, logger);
+
+    // Крок 4: Зовнішній ДЕКОРАТОР — нові й відредаговані пости йдуть на AI-модерацію
+    return new ModeratingBlogStorageDecorator(loggingStorage, provider.GetRequiredService<ModerationQueue>());
 });
+
+// =======================
+// 🤖 AI-МОДЕРАЦІЯ (LLM + fallback на правила)
+// =======================
+builder.Services.Configure<ModerationOptions>(builder.Configuration.GetSection("Ai:Moderation"));
+builder.Services.AddSingleton<ModerationQueue>();
+builder.Services.AddSingleton<KeywordContentModerator>();
+builder.Services.AddSingleton<IContentModerator>(provider =>
+{
+    var options = provider.GetRequiredService<IOptions<ModerationOptions>>().Value;
+    var keywords = provider.GetRequiredService<KeywordContentModerator>();
+    var log = provider.GetRequiredService<ILoggerFactory>().CreateLogger("Moderation");
+
+    // Ключ: dotnet user-secrets set "Anthropic:ApiKey" "..." або змінна середовища ANTHROPIC_API_KEY
+    var apiKey = builder.Configuration["Anthropic:ApiKey"] ?? Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY");
+    if (!options.UseLlm || string.IsNullOrWhiteSpace(apiKey))
+    {
+        log.LogWarning("LLM-модерацію вимкнено або немає API-ключа — працює модерація за правилами");
+        return keywords;
+    }
+
+    var client = new AnthropicClient
+    {
+        ApiKey = apiKey,
+        MaxRetries = options.MaxRetries,
+        Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds),
+    };
+    log.LogInformation("LLM-модерація увімкнена, модель {Model}", options.Model);
+
+    return new ResilientContentModerator(
+        new ClaudeContentModerator(client, options.Model),
+        keywords,
+        TimeSpan.FromSeconds(options.TimeoutSeconds),
+        provider.GetRequiredService<ILogger<ResilientContentModerator>>());
+});
+builder.Services.AddSingleton<PostModerationProcessor>();
+builder.Services.AddHostedService<ModerationBackgroundService>();
+
+// =======================
+// 🔌 MCP-СЕРВЕР (дані блогу для AI-асистентів: Claude Desktop, Claude Code, ...)
+// =======================
+builder.Services
+    .AddMcpServer()
+    .WithHttpTransport(options => options.Stateless = true)
+    // Кирилиця без \uXXXX-екранування: відповіді коротші й дешевші в токенах для асистента
+    .WithTools<BlogMcpTools>(new JsonSerializerOptions(McpJsonUtilities.DefaultOptions)
+    {
+        Encoder = JavaScriptEncoder.Create(UnicodeRanges.All),
+    });
 
 // ✅ НОВИЙ СЕРВІС: Експорт та імпорт даних (бекапи)
 builder.Services.AddTransient<BackupService>();
@@ -93,5 +153,21 @@ app.UseAuthorization();
 app.UseNToastNotify();
 
 app.MapRazorPages();
+
+// MCP-ендпоінт. Якщо задано Mcp:AuthToken — вимагаємо заголовок "Authorization: Bearer <token>".
+var mcpToken = app.Configuration["Mcp:AuthToken"];
+if (string.IsNullOrEmpty(mcpToken) && !app.Environment.IsDevelopment())
+{
+    app.Logger.LogWarning("Mcp:AuthToken не задано — MCP-ендпоінт /mcp відкритий без авторизації");
+}
+app.MapMcp("/mcp").AddEndpointFilter(async (context, next) =>
+{
+    if (!string.IsNullOrEmpty(mcpToken) &&
+        !McpAuth.IsAuthorized(context.HttpContext.Request.Headers.Authorization.ToString(), mcpToken))
+    {
+        return Results.Unauthorized();
+    }
+    return await next(context);
+});
 
 app.Run();

@@ -1,153 +1,60 @@
 ﻿@page
 @model MiniBlogApp.Pages.CreatePostModel
 @{
-    Layout = "_Layout";
-    ViewData["Title"] = "Створення поста";
+    ViewData["Title"] = "Новий пост";
 }
 
-<link rel="stylesheet" href="https://unpkg.com/easymde/dist/easymde.min.css">
+@section Head {
+    <link rel="stylesheet" href="https://unpkg.com/easymde/dist/easymde.min.css">
+}
 
-<style>
-    body {
-        background-color: #5C4033;
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-    }
-
-    .form-container {
-        max-width: 700px;
-        margin: 100px auto;
-        background-color: #ffffff;
-        padding: 30px;
-        border-radius: 20px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        color: #333;
-    }
-
-    h2 {
-        text-align: center;
-        margin-bottom: 30px;
-    }
-
-    .links {
-        text-align: center;
-        margin-bottom: 20px;
-    }
-
-        .links a {
-            color: #5C4033;
-            text-decoration: none;
-            font-weight: bold;
-            margin: 0 10px;
-        }
-
-            .links a:hover {
-                text-decoration: underline;
-            }
-
-    label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: bold;
-    }
-
-    input[type="text"],
-    textarea {
-        width: 100%;
-        padding: 10px 20px;
-        margin-bottom: 20px;
-        border: 1px solid #ccc;
-        border-radius: 25px;
-        box-sizing: border-box;
-        font-size: 16px;
-    }
-
-    textarea {
-        resize: vertical;
-    }
-
-    .editor-toolbar {
-        border-top-left-radius: 25px;
-        border-top-right-radius: 25px;
-        background-color: #f8f9fa;
-    }
-
-    .CodeMirror {
-        border-bottom-left-radius: 25px;
-        border-bottom-right-radius: 25px;
-    }
-
-    .btn-submit {
-        background-color: #f5f5dc;
-        color: #333;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 25px;
-        width: 100%;
-        font-weight: bold;
-        cursor: pointer;
-        transition: background-color 0.3s;
-        font-size: 16px;
-    }
-
-        .btn-submit:hover {
-            background-color: #e0dcb5;
-        }
-
-    .validation-message {
-        color: red;
-        margin-top: -15px;
-        margin-bottom: 15px;
-        display: block;
-    }
-</style>
-
-<div class="form-container">
-    <h2>Створити новий пост</h2>
-
-    <div class="links">
-        <a href="/Index">⬅ На головну</a>
-        <a href="/MyPosts">Мої пости</a>
+<div class="mb-narrow">
+    <div class="mb-page-head">
+        <div>
+            <h1>Новий пост</h1>
+            <p>Підтримується Markdown і формули LaTeX: <code>$x^2$</code>, <code>$$\int_0^1 x\,dx$$</code></p>
+        </div>
     </div>
 
-    <form method="post">
-        <div>
-            <label>Заголовок:</label>
-            <input type="text" asp-for="Title" />
-            <span asp-validation-for="Title" class="validation-message"></span>
+    <form method="post" class="mb-card">
+        <div class="mb-field">
+            <label class="mb-label" asp-for="Title">Заголовок</label>
+            <input class="mb-input" type="text" asp-for="Title" placeholder="Про що цей пост?" autocomplete="off" />
+            <span asp-validation-for="Title" class="mb-error"></span>
         </div>
 
-        <div>
-            <label>Текст (можна використовувати Markdown):</label>
-            <textarea id="PostContent" asp-for="PostContent" rows="6"></textarea>
-            <span asp-validation-for="PostContent" class="validation-message"></span>
+        <div class="mb-field">
+            <label class="mb-label" asp-for="PostContent">Текст</label>
+            <textarea id="PostContent" asp-for="PostContent" rows="10" class="mb-textarea"></textarea>
+            <span asp-validation-for="PostContent" class="mb-error"></span>
         </div>
 
-        <button type="submit" class="btn-submit">Опублікувати</button>
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <p class="mb-error">@ViewData.ModelState.Values.SelectMany(v => v.Errors).FirstOrDefault()?.ErrorMessage</p>
+        }
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <span class="mb-muted small">🛡️ Після публікації пост пройде AI-модерацію і з'явиться у стрічці.</span>
+            <div class="d-flex gap-2">
+                <a class="mb-btn mb-btn-ghost" asp-page="/MyPosts">Скасувати</a>
+                <button type="submit" class="mb-btn mb-btn-primary">Опублікувати</button>
+            </div>
+        </div>
     </form>
-
-    @if (!ModelState.IsValid)
-    {
-        <p class="validation-message">@ModelState.Values.SelectMany(v => v.Errors).FirstOrDefault()?.ErrorMessage</p>
-    }
 </div>
 
 @section Scripts {
     <script src="https://unpkg.com/easymde/dist/easymde.min.js"></script>
     <script>
-        // Коли сторінка завантажиться, перетворюємо textarea на крутий редактор
         document.addEventListener("DOMContentLoaded", function () {
-        const easyMDE = new EasyMDE({
-        element: document.getElementById('PostContent'),
-        spellChecker: false, // Відключаємо підкреслення слів (щоб не заважало)
-        placeholder: "Напишіть тут щось цікаве...",
-        autosave: {
-        enabled: true,
-        uniqueId: "CreatePostDraft", // Якщо закрити вкладку, текст не зникне
-        delay: 1000,
-        }
-        });
+            new EasyMDE({
+                element: document.getElementById("PostContent"),
+                spellChecker: false,
+                placeholder: "Напишіть тут щось цікаве...",
+                status: ["lines", "words"],
+                autosave: { enabled: true, uniqueId: "CreatePostDraft", delay: 1000 }
+            });
         });
     </script>
 }

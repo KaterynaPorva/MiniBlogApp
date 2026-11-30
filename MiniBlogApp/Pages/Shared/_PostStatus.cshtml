@@ -1,0 +1,14 @@
+@model Post
+@*
+    Бейдж статусу поста. Колір залежить від стану (патерн State) і рішення модерації.
+*@
+@{
+    var (css, text) = Model.State switch
+    {
+        MiniBlogApp.States.PublishedState => ("mb-badge-published", "Опубліковано"),
+        MiniBlogApp.States.ModerationState => ("mb-badge-moderation", "На модерації"),
+        _ when Model.Moderation is { Approved: false } => ("mb-badge-rejected", "Відхилено"),
+        _ => ("mb-badge-draft", "Чернетка"),
+    };
+}
+<span class="mb-badge @css">@text</span>

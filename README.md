@@ -120,6 +120,84 @@
 ## Посилання на звіт до 3 етапа
 **[Переглянути звіт (Google Drive)](https://drive.google.com/file/d/11ZotyG90wulSE8jztYSpM16vZs0CjZXW/view?usp=drive_link)**
 
+## 🤖 AI-інтеграція: LLM-модерація та MCP-сервер
+
+### 1. Автоматична модерація постів (LLM + fallback)
+
+Кожен новий або відредагований пост проходить модерацію, а в стрічці з'являється лише після схвалення.
+
+```
+CreatePost / EditPost / BotSimulation
+        │  IBlogStorage.AddPost / UpdatePost
+        ▼
+ModeratingBlogStorageDecorator ──► ModerationQueue (Channel<int>) ──► ModerationBackgroundService
+  (Draft → Moderation)                                                     │
+                                                                           ▼
+                                                     PostModerationProcessor ── IContentModerator
+                                                     (Moderation → Published   │
+                                                      або → Draft + причина)    ▼
+                                                                ResilientContentModerator (тайм-аут + fallback)
+                                                                   ├─ ClaudeContentModerator (LLM, JSON-схема)
+                                                                   └─ KeywordContentModerator (правила)
+```
+
+| Патерн | Клас | Роль |
+|--------|------|------|
+| **Strategy** | `IContentModerator` | Алгоритм модерації можна замінити, не чіпаючи решту коду |
+| **Adapter** | `ClaudeContentModerator` | Адаптує Anthropic SDK до `IContentModerator` |
+| **Decorator** | `ResilientContentModerator` | Додає тайм-аут і fallback на правила, якщо LLM недоступна |
+| **Decorator** | `ModeratingBlogStorageDecorator` | Ще один шар «матрьошки» сховища: відправляє пости на модерацію |
+| **Producer/Consumer** | `ModerationQueue` + `ModerationBackgroundService` | HTTP-запит не чекає на LLM; пости обробляються по черзі |
+| **State** | `ModerationState → PublishedState / DraftState` | Існуючі стани поста тепер реально використовуються |
+
+**Інженерні рішення:**
+- **Структурована відповідь.** Модель повертає JSON за схемою `{decision, category, reason}`, тож парсинг детермінований.
+- **Захист від prompt injection.** Текст поста передається в тегах `<post>` як дані, а системна інструкція забороняє виконувати команди з нього.
+- **Надійність.** Тайм-аут, повтори SDK і fallback на правила: падіння API ніколи не блокує публікацію.
+- **Відмова моделі** (`stop_reason = "refusal"`) трактується як відхилення поста.
+- **Гонки.** Якщо автор відредагував пост, поки модель «думала», застаріле рішення ігнорується.
+- **Прозорість.** Автор бачить статус і причину рішення на сторінці «Мої пости», а рішення пишеться в журнал дій.
+
+**Економія токенів.** Боти з `BotSimulationService` пишуть кілька постів на хвилину, тому автори з префіксами з `RulesOnlyAuthorPrefixes` (за замовчуванням `Bot_`) модеруються лише правилами. У Claude йдуть тільки пости живих користувачів.
+
+**Налаштування** (`appsettings.json` → `Ai:Moderation`): `UseLlm`, `Model`, `TimeoutSeconds`, `MaxRetries`, `RulesOnlyAuthorPrefixes`.
+API-ключ не зберігається в репозиторії:
+
+```powershell
+cd MiniBlogApp
+dotnet user-secrets set "Anthropic:ApiKey" "sk-ant-..."
+```
+
+(або змінна середовища `ANTHROPIC_API_KEY`). Без ключа застосунок працює з модерацією за правилами.
+
+### 2. MCP-сервер
+
+Застосунок відкриває [Model Context Protocol](https://modelcontextprotocol.io) ендпоінт `/mcp` (Streamable HTTP). Через нього AI-асистент (Claude Desktop, Claude Code тощо) може відповідати на питання на кшталт «які пости найпопулярніші?» чи «чому відхилили пост №5?».
+MCP-сервер працює в тому ж процесі, що й сайт, тому бачить ті самі in-memory дані.
+
+| Інструмент | Що робить |
+|------------|-----------|
+| `search_posts` | Пошук опублікованих постів, сортування за датою або популярністю |
+| `get_post` | Повний текст поста, лайки, дерево коментарів (Composite) |
+| `get_blog_stats` | Загальна статистика, топ постів і авторів |
+| `get_activity_log` | Останні записи журналу дій |
+| `get_moderation_overview` | Довжина черги модерації та відхилені пости з причинами |
+
+Усі інструменти **лише читають дані**: асистент не може нічого змінити.
+Щоб закрити ендпоінт токеном, задайте `Mcp:AuthToken`. Тоді клієнт має надсилати `Authorization: Bearer <token>`.
+
+Підключення до Claude Code (застосунок запущено через `dotnet run --launch-profile http`):
+
+```powershell
+claude mcp add --transport http miniblog http://localhost:5062/mcp --header "Authorization: Bearer <token>"
+```
+
+### Тести
+
+`MiniBlogApp.Tests/ModerationTests/ModerationTests.cs` — 28 тестів: правила, парсинг відповіді LLM, тайм-аут і fallback, переходи станів, приховування постів у стрічці, ігнорування застарілих рішень, боти без LLM, перевірка MCP-токена. LLM у тестах замінено заглушкою, тому вони не ходять у мережу.
+
+Запуск усіх тестів (57): `dotnet test`.
+
 ## Документація та CI/CD
 
 Цей проєкт використовує **Doxygen** для автоматичної генерації технічної документації, яка охоплює всі моделі, сервіси, Razor Pages, утиліти та Unit-тести.

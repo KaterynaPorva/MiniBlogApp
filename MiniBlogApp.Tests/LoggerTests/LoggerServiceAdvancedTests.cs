@@ -20,6 +20,8 @@ using System.Linq;
 [Collection("LoggerServiceTests")]
 public class LoggerServiceAdvancedTests
 {
+    private readonly LoggerService _logger;
+
     private const string User = "u";
     private const string PostContent = "Post";
     private const string CommentContent = "C";
@@ -31,7 +33,7 @@ public class LoggerServiceAdvancedTests
      */
     public LoggerServiceAdvancedTests()
     {
-        LoggerService.ClearAll();
+        _logger = new LoggerService();
     }
 
     /**
@@ -45,11 +47,11 @@ public class LoggerServiceAdvancedTests
     [Fact]
     public void AddLog_ShouldStoreMessagesForDifferentActions()
     {
-        LoggerService.AddLog(new PostLogger(User, PostContent));
-        LoggerService.AddLog(new LikeLogger(User, PostContent));
-        LoggerService.AddLog(new CommentLogger(User, CommentContent));
+        _logger.AddLog(new PostLogger(User, PostContent));
+        _logger.AddLog(new LikeLogger(User, PostContent));
+        _logger.AddLog(new CommentLogger(User, CommentContent));
 
-        var messages = LoggerService.GetLogs().Select(l => l.GetMessage()).ToList();
+        var messages = _logger.GetLogs();
 
         Assert.Equal(ExpectedLogCount, messages.Count);
 

@@ -8,20 +8,23 @@ namespace MiniBlogApp.Tests.ServiceTests
 {
     /**
      * @file BlogStorageAddPostTests.cs
-     * @brief Unit tests for BlogStorage.AddPost functionality.
+     * @brief Unit tests for _storage.AddPost functionality.
      * @details Ensures that new posts are correctly added to the in-memory storage.
      *          Clears existing posts and logs before each test to guarantee isolation.
      */
 
     /**
      * @class BlogStorageAddPostTests
-     * @brief Tests for adding posts to BlogStorage.
+     * @brief Tests for adding posts to _storage.
      * @details Includes tests for verifying that posts are correctly added and stored,
      *          and that their properties match the expected values.
      */
     [Collection("BlogStorageTests")]
     public class BlogStorageAddPostTests
     {
+        private readonly LoggerService _logger;
+        private readonly IBlogStorage _storage;
+
         private const string Author = "testuser";
         private const string Title = "Тестовий пост";
         private const string Content = "Це контент для тесту.";
@@ -33,8 +36,8 @@ namespace MiniBlogApp.Tests.ServiceTests
          */
         public BlogStorageAddPostTests()
         {
-            BlogStorage.Posts.Clear();
-            LoggerService.ClearAll();
+            _logger = new LoggerService();
+            _storage = new LoggingBlogStorageDecorator(new ConcurrentBlogStorage(), _logger);
         }
 
         /**
@@ -47,10 +50,10 @@ namespace MiniBlogApp.Tests.ServiceTests
         [Fact]
         public void AddPost_ShouldAddPostCorrectly()
         {
-            var initialCount = BlogStorage.GetAllPosts().Count();
+            var initialCount = _storage.GetAllPosts().Count();
 
-            var post = BlogStorage.AddPost(Author, Title, Content);
-            var allPosts = BlogStorage.GetAllPosts().ToList();
+            var post = _storage.AddPost(new Post { Author = Author, Title = Title, Content = Content });
+            var allPosts = _storage.GetAllPosts().ToList();
 
             Assert.Equal(initialCount + 1, allPosts.Count);
             Assert.Contains(allPosts, p =>

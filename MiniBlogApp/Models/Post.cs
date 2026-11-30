@@ -26,6 +26,16 @@ namespace MiniBlogApp.Models
         // ⬇️ ДОДАНО: Властивість, якої не вистачало для усунення останніх 2 помилок! ⬇️
         public int TotalCommentsCount { get; set; }
 
+        /** @brief Останнє рішення модерації (null — ще не модерувався). */
+        public MiniBlogApp.Moderation.ModerationResult? Moderation { get; set; }
+
+        /**
+         * @brief Чи показувати пост у загальній стрічці.
+         * @details Ховаємо пости, що чекають на модерацію, і ті, які модерація відхилила.
+         * Старі пости без рішення (наприклад, відновлені з бекапу) лишаються видимими.
+         */
+        public bool IsVisibleInFeed => State is not ModerationState && Moderation?.Approved != false;
+
         // --- 2. ПАТЕРН STATE (Логіка станів) ---
 
         /** * @brief Поточний стан об'єкта.

@@ -1,117 +1,53 @@
 ﻿@page
 @model MiniBlogApp.Pages.PostAnalyticsModel
 @{
-    Layout = "_Layout";
-    ViewData["Title"] = "Аналітика постів";
+    ViewData["Title"] = "Аналітика";
 }
 
-<style>
-    body {
-        background-color: #5C4033; 
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        width: 100%;
-    }
-
-    .posts-container {
-        max-width: 800px;
-        margin: 100px auto;
-        padding: 30px;
-        background-color: #ffffff;
-        border-radius: 20px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        color: #333;
-    }
-
-    h2, h3 {
-        text-align: center;
-        margin-bottom: 20px;
-    }
-
-    .links {
-        text-align: center;
-        margin-bottom: 20px;
-    }
-
-    .links a {
-        color: #5C4033;
-        text-decoration: none;
-        font-weight: bold;
-        margin: 0 10px;
-    }
-
-    .links a:hover {
-        text-decoration: underline;
-    }
-
-    /* Анімація пульсації для бейджа "LIVE" */
-    .pulse-badge {
-        animation: pulse-animation 2s infinite;
-        vertical-align: middle;
-    }
-    @@keyframes pulse-animation {
-        0% { box-shadow: 0 0 0 0px rgba(220, 53, 69, 0.7); }
-        70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
-    }
-</style>
-
-<div class="posts-container">
-    <div class="d-flex justify-content-center align-items-center mb-3">
-        <h2 class="mb-0">Аналітика постів</h2>
-        <span class="badge bg-danger ms-3 pulse-badge">LIVE</span>
+<div class="mb-page-head">
+    <div>
+        <h1>Аналітика</h1>
+        <p>Цифри оновлюються щодві секунди: видно, як працюють фонові боти-симулятори.</p>
     </div>
+    <span class="mb-live" aria-label="Оновлюється наживо">LIVE</span>
+</div>
 
-    <div class="links">
-        <a href="/Index">⬅ На головну</a>
+<div class="mb-stat-grid" aria-live="polite">
+    <div class="mb-card mb-stat">
+        <div class="mb-stat-label">📝 Дописів</div>
+        <div class="mb-stat-value" id="totalPosts">@Model.TotalPosts</div>
     </div>
-
-    <p class="text-muted text-center mb-4">
-        Ця сторінка оновлюється в реальному часі. Ви можете спостерігати за активністю фонових потоків (ботів-симуляторів).
-    </p>
-
-    <!-- Живі картки зі статистикою -->
-    <div class="row text-center">
-        <div class="col-md-4">
-            <div class="card text-white bg-primary mb-3 shadow" style="border-radius: 15px;">
-                <div class="card-body">
-                    <h5 class="card-title">Усього дописів</h5>
-                    <h1 class="card-text display-4 fw-bold" id="totalPosts">@Model.TotalPosts</h1>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card text-white bg-success mb-3 shadow" style="border-radius: 15px;">
-                <div class="card-body">
-                    <h5 class="card-title">Усього лайків</h5>
-                    <h1 class="card-text display-4 fw-bold" id="totalLikes">@Model.TotalLikes</h1>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card text-white bg-info mb-3 shadow" style="border-radius: 15px;">
-                <div class="card-body">
-                    <h5 class="card-title">Коментарів</h5>
-                    <h1 class="card-text display-4 fw-bold" id="totalComments">@Model.TotalComments</h1>
-                </div>
-            </div>
-        </div>
+    <div class="mb-card mb-stat">
+        <div class="mb-stat-label">❤️ Лайків</div>
+        <div class="mb-stat-value" id="totalLikes">@Model.TotalLikes</div>
+    </div>
+    <div class="mb-card mb-stat">
+        <div class="mb-stat-label">💬 Коментарів</div>
+        <div class="mb-stat-value" id="totalComments">@Model.TotalComments</div>
     </div>
 </div>
 
 @section Scripts {
     <script>
-        // AJAX запит кожні 2 секунди для оновлення цифр
-        setInterval(function () {
-            fetch('?handler=LiveStats')
-                .then(response => response.json())
-                .then(data => {
-                    document.getElementById('totalPosts').innerText = data.totalPosts;
-                    document.getElementById('totalLikes').innerText = data.totalLikes;
-                    document.getElementById('totalComments').innerText = data.totalComments;
-                })
-                .catch(error => console.error('Помилка оновлення статистики:', error));
-        }, 2000);
+        (function () {
+            function update(id, value) {
+                var el = document.getElementById(id);
+                if (!el || el.textContent === String(value)) return;
+                el.textContent = value;
+                el.classList.add("flash");
+                setTimeout(function () { el.classList.remove("flash"); }, 700);
+            }
+
+            setInterval(function () {
+                fetch("?handler=LiveStats")
+                    .then(function (r) { return r.json(); })
+                    .then(function (data) {
+                        update("totalPosts", data.totalPosts);
+                        update("totalLikes", data.totalLikes);
+                        update("totalComments", data.totalComments);
+                    })
+                    .catch(function (e) { console.error("Помилка оновлення статистики:", e); });
+            }, 2000);
+        })();
     </script>
 }
