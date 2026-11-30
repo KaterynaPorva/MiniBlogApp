@@ -1,0 +1,5 @@
+<map id="MiniBlogApp.Services.LoggingBlogStorageDecorator.AddComment" name="MiniBlogApp.Services.LoggingBlogStorageDecorator.AddComment">
+<area shape="rect" id="Node000001" title="Додає коментар та створює лог через CommentLogFactory." alt="" coords="5,5,262,50"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Factories_1_1LogFactory.html#a603ba794cb5aa3a97aae2f9503dab69f" title=" " alt="" coords="310,5,502,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="262,25,297,28,291,28,262,30"/>
+</map>

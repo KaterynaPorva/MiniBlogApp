@@ -1,0 +1,9 @@
+<map id="MiniBlogApp.Mcp.BlogMcpTools" name="MiniBlogApp.Mcp.BlogMcpTools">
+<area shape="rect" id="Node000001" title="MCP&#45;інструменти, через які AI&#45;асистент може «читати» блог." alt="" coords="445,83,672,111"/>
+<area shape="rect" id="Node000002" href="$interfaceMiniBlogApp_1_1Services_1_1IBlogStorage.html" title="Інтерфейс для роботи зі сховищем дописів." alt="" coords="35,5,235,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="250,38,421,64,500,82,495,83,420,69,250,43"/>
+<area shape="rect" id="Node000003" href="$interfaceMiniBlogApp_1_1Services_1_1IActivityLogger.html" title=" " alt="" coords="25,75,245,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="261,94,446,96,442,98,261,100"/>
+<area shape="rect" id="Node000004" href="$classMiniBlogApp_1_1Moderation_1_1ModerationQueue.html" title="Потокобезпечна черга ID постів, що чекають на модерацію (Producer/Consumer)." alt="" coords="5,144,265,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="280,146,420,125,495,112,500,111,421,130,281,152"/>
+</map>

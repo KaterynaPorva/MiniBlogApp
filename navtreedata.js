@@ -26,7 +26,11 @@ var NAVTREE =
 [
   [ "MiniBlogApp", "index.html", [
     [ "Packages", "namespaces.html", [
-      [ "Package List", "namespaces.html", "namespaces_dup" ]
+      [ "Package List", "namespaces.html", "namespaces_dup" ],
+      [ "Package Members", "namespacemembers.html", [
+        [ "All", "namespacemembers.html", null ],
+        [ "Functions", "namespacemembers_func.html", null ]
+      ] ]
     ] ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
@@ -54,11 +58,13 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "BackupService_8cs.html",
-"classMiniBlogApp_1_1Models_1_1BlogSettings.html#a94c2d3910f4a90d7e19d5ea34c4543d8",
-"classMiniBlogApp_1_1Proxies_1_1CachedBlogStorageProxy.html#a4b80aab00aec8e969b2ecc26ff5d3e74",
-"classMiniBlogApp_1_1States_1_1DraftState.html#a4da28c665fe5aa118422254f2bbdbd29",
-"interfaceMiniBlogApp_1_1Facades_1_1IBlogFacade.html#aadea76fe47fecf3660858a070c3b5e7f"
+"classMiniBlogApp_1_1Facades_1_1BlogFacade.html#a4c242ed9a6c2d679d13a94830deaccb5",
+"classMiniBlogApp_1_1Moderation_1_1ResilientContentModerator.html#af6f84e112d2e39dffe84d6ee02441e75",
+"classMiniBlogApp_1_1Services_1_1BlogStorage.html",
+"classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ClaudeVerdictParsingTests.html",
+"globals.html"
 ];
 
-var SYNCONMSG = 'click to disable panel synchronisation';
-var SYNCOFFMSG = 'click to enable panel synchronisation';
+var SYNCONMSG = 'click to disable panel synchronization';
+var SYNCOFFMSG = 'click to enable panel synchronization';
+var LISTOFALLMEMBERS = 'List of all members';

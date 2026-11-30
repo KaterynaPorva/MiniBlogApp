@@ -1,0 +1,7 @@
+<map id="MiniBlogApp.Tests.ModerationTests.KeywordContentModeratorTests" name="MiniBlogApp.Tests.ModerationTests.KeywordContentModeratorTests">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,217,271,262"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Moderation_1_1KeywordContentModerator.html" title="Детермінований модератор на правилах." alt="" coords="17,99,259,144"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,158,141,217,135,216,136,162"/>
+<area shape="rect" id="Node000003" href="$interfaceMiniBlogApp_1_1Moderation_1_1IContentModerator.html" title="ПАТЕРН STRATEGY: алгоритм модерації контенту." alt="" coords="18,5,258,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="139,63,141,100,135,98,137,68"/>
+</map>

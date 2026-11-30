@@ -1,0 +1,7 @@
+<map id="MiniBlogApp.Strategies.IPostSortStrategy.Sort" name="MiniBlogApp.Strategies.IPostSortStrategy.Sort">
+<area shape="rect" id="Node000001" title=" " alt="" coords="291,40,500,85"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Services_1_1BlogStorage.html#a286b99e9d5f72a861fc1416cd3e4a625" title=" " alt="" coords="26,5,222,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="273,47,222,43,222,38,278,47"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Services_1_1ConcurrentBlogStorage.html#a30ea959936d458c142bbb5a59584ae9d" title=" " alt="" coords="5,75,243,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="273,78,244,84,243,79,278,77"/>
+</map>

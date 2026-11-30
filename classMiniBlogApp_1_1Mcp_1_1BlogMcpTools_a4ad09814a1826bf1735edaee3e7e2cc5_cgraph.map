@@ -1,0 +1,12 @@
+<map id="MiniBlogApp.Mcp.BlogMcpTools.GetBlogStats" name="MiniBlogApp.Mcp.BlogMcpTools.GetBlogStats">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,49,237,94"/>
+<area shape="rect" id="Node000002" href="$namespaceMiniBlogApp_1_1Mcp.html#a52fd3d372cede325c7c7009d49eef9b8" title=" " alt="" coords="292,5,506,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="237,47,309,35,304,37,238,52"/>
+<area shape="rect" id="Node000003" href="$namespaceMiniBlogApp_1_1Mcp.html#a34192a41e6e573f6d46d4c3e5dfae48f" title=" " alt="" coords="299,57,500,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="237,69,286,71,281,72,238,74"/>
+<area shape="rect" id="Node000004" href="$namespaceMiniBlogApp_1_1Mcp.html#a88f75a99eac5b0d642b77c4c249599f3" title=" " alt="" coords="285,133,514,161"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="206,91,333,128,328,130,205,97"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="355,132,348,124,354,115,371,109,399,107,429,109,447,118,442,118,428,114,399,112,372,114,357,119,354,124,360,134"/>
+<area shape="rect" id="Node000005" href="$classMiniBlogApp_1_1Models_1_1Post.html#a287b07e1d213bbf68f0ab8a19d6595db" title="Отримання текстового статусу для виводу в UI." alt="" coords="562,125,752,170"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="514,145,549,147,543,147,514,150"/>
+</map>

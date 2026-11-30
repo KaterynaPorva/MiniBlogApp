@@ -1,0 +1,20 @@
+<map id="MiniBlogApp.Moderation.ModerationBackgroundService" name="MiniBlogApp.Moderation.ModerationBackgroundService">
+<area shape="rect" id="Node000001" title="Фоновий consumer черги модерації." alt="" coords="1102,79,1361,123"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="773,27,919,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="934,48,1078,68,1123,78,1118,78,1077,73,935,53"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Moderation_1_1ModerationQueue.html" title="Потокобезпечна черга ID постів, що чекають на модерацію (Producer/Consumer)." alt="" coords="716,79,976,123"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="991,98,1104,101,1099,101,991,104"/>
+<area shape="rect" id="Node000004" href="$classMiniBlogApp_1_1Moderation_1_1PostModerationProcessor.html" title="Модерує один пост і переводить його у відповідний стан (патерн State)." alt="" coords="739,148,953,193"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="967,148,1077,129,1114,124,1119,123,1078,134,968,153"/>
+<area shape="rect" id="Node000005" href="$interfaceMiniBlogApp_1_1Services_1_1IBlogStorage.html" title="Інтерфейс для роботи зі сховищем дописів." alt="" coords="325,5,524,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="539,25,580,30,620,41,659,57,694,79,704,93,707,108,709,121,718,134,742,151,736,150,714,138,705,123,702,109,700,95,691,83,656,61,618,46,579,36,540,30"/>
+<area shape="rect" id="Node000006" href="$interfaceMiniBlogApp_1_1Moderation_1_1IContentModerator.html" title="ПАТЕРН STRATEGY: алгоритм модерації контенту." alt="" coords="5,113,246,158"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="261,126,465,124,579,128,693,137,746,147,740,148,692,142,579,133,465,129,261,131"/>
+<area shape="rect" id="Node000007" href="$classMiniBlogApp_1_1Moderation_1_1KeywordContentModerator.html" title="Детермінований модератор на правилах." alt="" coords="304,148,545,193"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="261,149,306,156,301,157,262,154"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="561,168,742,170,736,171,561,173"/>
+<area shape="rect" id="Node000008" href="$classMiniBlogApp_1_1Moderation_1_1ModerationOptions.html" title="Налаштування модерації (секція &quot;Ai:Moderation&quot; в appsettings.json)." alt="" coords="295,217,554,262"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="569,217,692,198,741,192,736,193,693,203,570,223"/>
+<area shape="rect" id="Node000009" href="$interfaceMiniBlogApp_1_1Services_1_1IActivityLogger.html" title=" " alt="" coords="314,287,535,331"/>
+<area shape="poly" id="edge9_Node000004_Node000009" title=" " alt="" coords="549,285,620,268,691,246,753,219,805,194,810,192,755,224,693,251,622,273,550,290"/>
+</map>

@@ -1,11 +1,13 @@
 <map id="MiniBlogApp.Services.ILogEntry" name="MiniBlogApp.Services.ILogEntry">
-<area shape="rect" id="Node000001" title="Інтерфейс для об&#39;єктів записів у лог." alt="" coords="5,69,200,109"/>
-<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Services_1_1BaseLogEntry.html" title="ПАТЕРН TEMPLATE METHOD (Шаблонний метод)." alt="" coords="248,69,447,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,87,248,87,248,92,214,92"/>
-<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Services_1_1CommentLogger.html" title=" " alt="" coords="495,5,725,45"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="443,63,527,43,528,48,444,69"/>
-<area shape="rect" id="Node000004" href="$classMiniBlogApp_1_1Services_1_1LikeLogger.html" title=" " alt="" coords="513,69,707,109"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="460,87,513,87,513,92,460,92"/>
-<area shape="rect" id="Node000005" href="$classMiniBlogApp_1_1Services_1_1PostLogger.html" title=" " alt="" coords="513,133,707,173"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="444,110,528,131,527,136,443,115"/>
+<area shape="rect" id="Node000001" title="Інтерфейс для об&#39;єктів записів у лог." alt="" coords="5,109,199,154"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Services_1_1BaseLogEntry.html" title="ПАТЕРН TEMPLATE METHOD (Шаблонний метод)." alt="" coords="247,109,445,154"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,129,249,131,244,132,215,134"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Moderation_1_1ModerationLogEntry.html" title="Запис журналу про рішення модерації (Template Method з BaseLogEntry)." alt="" coords="493,5,752,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="402,100,492,60,531,50,526,52,494,65,404,105"/>
+<area shape="rect" id="Node000004" href="$classMiniBlogApp_1_1Services_1_1CommentLogger.html" title=" " alt="" coords="508,75,738,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="460,115,510,111,504,112,461,120"/>
+<area shape="rect" id="Node000005" href="$classMiniBlogApp_1_1Services_1_1LikeLogger.html" title=" " alt="" coords="526,144,719,189"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="460,143,529,154,523,155,460,149"/>
+<area shape="rect" id="Node000006" href="$classMiniBlogApp_1_1Services_1_1PostLogger.html" title=" " alt="" coords="526,213,720,258"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="404,159,494,199,531,213,526,213,492,203,403,164"/>
 </map>

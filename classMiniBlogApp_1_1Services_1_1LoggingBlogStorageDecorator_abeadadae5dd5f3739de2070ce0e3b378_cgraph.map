@@ -1,0 +1,5 @@
+<map id="MiniBlogApp.Services.LoggingBlogStorageDecorator.AddLike" name="MiniBlogApp.Services.LoggingBlogStorageDecorator.AddLike">
+<area shape="rect" id="Node000001" title="Додає лайк та створює запис через LikeLogFactory." alt="" coords="5,5,224,50"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Factories_1_1LogFactory.html#a603ba794cb5aa3a97aae2f9503dab69f" title=" " alt="" coords="272,5,464,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="224,25,259,28,253,28,224,30"/>
+</map>

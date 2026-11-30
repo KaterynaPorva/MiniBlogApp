@@ -1,0 +1,9 @@
+<map id="MiniBlogApp.Tests.ServiceTests.ConcurrentBlogStorageTests.AddComment_UnderHeavyConcurrency_ShouldNotLoseData" name="MiniBlogApp.Tests.ServiceTests.ConcurrentBlogStorageTests.AddComment_UnderHeavyConcurrency_ShouldNotLoseData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,58,285,136"/>
+<area shape="rect" id="Node000002" href="$interfaceMiniBlogApp_1_1Services_1_1IBlogStorage.html#aa650fd3cd6a9aa13636b48a36eb428c8" title=" " alt="" coords="333,5,532,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="285,61,324,53,319,55,286,66"/>
+<area shape="rect" id="Node000003" href="$interfaceMiniBlogApp_1_1Services_1_1IBlogStorage.html#ac9d0048a2cf1ef578e23473e4612238d" title=" " alt="" coords="333,75,532,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="285,94,320,97,314,97,286,100"/>
+<area shape="rect" id="Node000004" href="$interfaceMiniBlogApp_1_1Services_1_1IBlogStorage.html#adf58ac23e7ff3cef78b4344a821eaedc" title=" " alt="" coords="333,144,532,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="285,128,324,140,319,140,285,134"/>
+</map>

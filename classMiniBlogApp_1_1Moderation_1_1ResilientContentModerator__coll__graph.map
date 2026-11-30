@@ -1,0 +1,6 @@
+<map id="MiniBlogApp.Moderation.ResilientContentModerator" name="MiniBlogApp.Moderation.ResilientContentModerator">
+<area shape="rect" id="Node000001" title="ПАТЕРН DECORATOR: додає тайм&#45;аут і fallback до будь&#45;якого IContentModerator." alt="" coords="5,145,248,190"/>
+<area shape="rect" id="Node000002" href="$interfaceMiniBlogApp_1_1Moderation_1_1IContentModerator.html" title="ПАТЕРН STRATEGY: алгоритм модерації контенту." alt="" coords="6,5,247,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,63,126,74,126,121,127,146,123,144,121,121,121,74,123,68"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="129,64,129,146,124,144,124,67"/>
+</map>

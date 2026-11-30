@@ -1,6 +1,6 @@
 <map id="MiniBlogApp.Services.BlogStorage.FindCommentRecursive" name="MiniBlogApp.Services.BlogStorage.FindCommentRecursive">
-<area shape="rect" id="Node000001" title=" " alt="" coords="249,29,480,69"/>
-<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="409,18,394,11,365,8,339,10,324,15,318,21,321,28,316,30,313,20,321,10,338,5,365,3,395,6,411,13"/>
-<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Services_1_1BlogStorage.html#af4a20aaddcf64ed90f707b385ea36ce9" title=" " alt="" coords="5,29,201,69"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,52,202,52,202,47,236,47"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="249,29,479,74"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="405,14,391,10,364,8,339,10,324,15,318,21,319,30,315,27,313,19,321,10,338,5,364,3,392,5,410,14"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Services_1_1BlogStorage.html#af4a20aaddcf64ed90f707b385ea36ce9" title=" " alt="" coords="5,29,201,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="230,52,201,54,201,49,236,51"/>
 </map>

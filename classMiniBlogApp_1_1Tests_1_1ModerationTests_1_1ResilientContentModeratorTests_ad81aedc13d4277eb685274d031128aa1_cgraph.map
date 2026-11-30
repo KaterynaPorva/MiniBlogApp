@@ -1,0 +1,7 @@
+<map id="MiniBlogApp.Tests.ModerationTests.ResilientContentModeratorTests.FallsBackWhenPrimaryThrows" name="MiniBlogApp.Tests.ModerationTests.ResilientContentModeratorTests.FallsBackWhenPrimaryThrows">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,44,260,106"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ResilientContentModeratorTests.html#a3a8a5cc8c246a9ef5a3524850df7af8f" title=" " alt="" coords="313,5,546,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="260,56,300,53,295,54,261,61"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Moderation_1_1ResilientContentModerator.html#add55f3397bd896d47c68b917d35a87a5" title=" " alt="" coords="308,91,551,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="260,89,295,96,290,96,260,94"/>
+</map>

@@ -1,16 +1,12 @@
 var searchData=
 [
-  ['parallelpostanalyticsstrategy_2ecs_0',['ParallelPostAnalyticsStrategy.cs',['../ParallelPostAnalyticsStrategy_8cs.html',1,'']]],
-  ['post_2ecs_1',['Post.cs',['../Post_8cs.html',1,'']]],
-  ['postanalysisservice_2ecs_2',['PostAnalysisService.cs',['../PostAnalysisService_8cs.html',1,'']]],
-  ['postanalytics_2ecshtml_2ecs_3',['PostAnalytics.cshtml.cs',['../PostAnalytics_8cshtml_8cs.html',1,'']]],
-  ['postanalyticsstrategytests_2ecs_4',['PostAnalyticsStrategyTests.cs',['../PostAnalyticsStrategyTests_8cs.html',1,'']]],
-  ['postanalyzertests_2ecs_5',['PostAnalyzerTests.cs',['../PostAnalyzerTests_8cs.html',1,'']]],
-  ['postbuilder_2ecs_6',['PostBuilder.cs',['../PostBuilder_8cs.html',1,'']]],
-  ['postlogfactory_2ecs_7',['PostLogFactory.cs',['../PostLogFactory_8cs.html',1,'']]],
-  ['postsortstrategy_2ecs_8',['PostSortStrategy.cs',['../PostSortStrategy_8cs.html',1,'']]],
-  ['poststatsutilstests_2ecs_9',['PostStatsUtilsTests.cs',['../PostStatsUtilsTests_8cs.html',1,'']]],
-  ['privacy_2ecshtml_2ecs_10',['Privacy.cshtml.cs',['../Privacy_8cshtml_8cs.html',1,'']]],
-  ['program_2ecs_11',['Program.cs',['../Program_8cs.html',1,'']]],
-  ['publishedstate_2ecs_12',['PublishedState.cs',['../PublishedState_8cs.html',1,'']]]
+  ['mcpauth_2ecs_0',['McpAuth.cs',['../McpAuth_8cs.html',1,'']]],
+  ['moderatingblogstoragedecorator_2ecs_1',['ModeratingBlogStorageDecorator.cs',['../ModeratingBlogStorageDecorator_8cs.html',1,'']]],
+  ['moderationbackgroundservice_2ecs_2',['ModerationBackgroundService.cs',['../ModerationBackgroundService_8cs.html',1,'']]],
+  ['moderationoptions_2ecs_3',['ModerationOptions.cs',['../ModerationOptions_8cs.html',1,'']]],
+  ['moderationqueue_2ecs_4',['ModerationQueue.cs',['../ModerationQueue_8cs.html',1,'']]],
+  ['moderationresult_2ecs_5',['ModerationResult.cs',['../ModerationResult_8cs.html',1,'']]],
+  ['moderationstate_2ecs_6',['ModerationState.cs',['../ModerationState_8cs.html',1,'']]],
+  ['moderationtests_2ecs_7',['ModerationTests.cs',['../ModerationTests_8cs.html',1,'']]],
+  ['myposts_2ecshtml_2ecs_8',['MyPosts.cshtml.cs',['../MyPosts_8cshtml_8cs.html',1,'']]]
 ];

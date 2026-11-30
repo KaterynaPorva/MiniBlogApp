@@ -1,0 +1,7 @@
+<map id="MiniBlogApp.Moderation.ClaudeContentModerator.BuildUserMessage" name="MiniBlogApp.Moderation.ClaudeContentModerator.BuildUserMessage">
+<area shape="rect" id="Node000001" title="Формує повідомлення користувача; текст поста — у тегах як дані." alt="" coords="297,44,560,89"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Moderation_1_1ClaudeContentModerator.html#a0f362140de2493c71a9fe9e79e0eb50f" title=" " alt="" coords="5,5,249,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="278,48,250,46,249,41,284,47"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ClaudeVerdictParsingTests.html#ab26c69d0a6eabf58238a2a03bffc0b40" title=" " alt="" coords="11,74,243,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="278,86,244,93,243,87,283,85"/>
+</map>

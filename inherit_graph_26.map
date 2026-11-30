@@ -1,7 +1,13 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$interfaceMiniBlogApp_1_1Strategies_1_1IPostAnalyticsStrategy.html" title="Інтерфейс стратегії для аналітики постів блогу." alt="" coords="5,37,216,77"/>
-<area shape="rect" id="Node000001" href="$classMiniBlogApp_1_1Strategies_1_1ParallelPostAnalyticsStrategy.html" title="Паралельна мультипоточна стратегія обчислення аналітики за допомогою PLINQ." alt="" coords="274,5,501,45"/>
-<area shape="poly" id="edge23_Node000000_Node000001" title=" " alt="" coords="229,41,273,36,274,41,230,46"/>
-<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Strategies_1_1SequentialPostAnalyticsStrategy.html" title="Послідовна стратегія обчислення аналітики." alt="" coords="264,69,511,109"/>
-<area shape="poly" id="edge24_Node000000_Node000002" title=" " alt="" coords="230,68,264,72,263,78,230,74"/>
+<area shape="rect" id="Node000000" href="$interfaceMiniBlogApp_1_1Services_1_1ILogEntry.html" title="Інтерфейс для об&#39;єктів записів у лог." alt="" coords="5,109,199,154"/>
+<area shape="rect" id="Node000001" href="$classMiniBlogApp_1_1Services_1_1BaseLogEntry.html" title="ПАТЕРН TEMPLATE METHOD (Шаблонний метод)." alt="" coords="247,109,445,154"/>
+<area shape="poly" id="edge20_Node000000_Node000001" title=" " alt="" coords="213,129,249,131,244,132,215,134"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Moderation_1_1ModerationLogEntry.html" title="Запис журналу про рішення модерації (Template Method з BaseLogEntry)." alt="" coords="493,5,752,50"/>
+<area shape="poly" id="edge21_Node000001_Node000002" title=" " alt="" coords="402,100,492,60,531,50,526,52,494,65,404,105"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Services_1_1CommentLogger.html" title=" " alt="" coords="508,75,738,119"/>
+<area shape="poly" id="edge22_Node000001_Node000003" title=" " alt="" coords="460,115,510,111,504,112,461,120"/>
+<area shape="rect" id="Node000004" href="$classMiniBlogApp_1_1Services_1_1LikeLogger.html" title=" " alt="" coords="526,144,719,189"/>
+<area shape="poly" id="edge23_Node000001_Node000004" title=" " alt="" coords="460,143,529,154,523,155,460,149"/>
+<area shape="rect" id="Node000005" href="$classMiniBlogApp_1_1Services_1_1PostLogger.html" title=" " alt="" coords="526,213,720,258"/>
+<area shape="poly" id="edge24_Node000001_Node000005" title=" " alt="" coords="404,159,494,199,531,213,526,213,492,203,403,164"/>
 </map>

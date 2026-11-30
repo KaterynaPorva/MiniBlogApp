@@ -1,0 +1,7 @@
+<map id="LoggerServiceAdvancedTests" name="LoggerServiceAdvancedTests">
+<area shape="rect" id="Node000001" title="Advanced tests for LoggerService." alt="" coords="10,217,221,245"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Services_1_1LoggerService.html" title=" " alt="" coords="10,99,221,144"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,158,118,218,113,216,113,161"/>
+<area shape="rect" id="Node000003" href="$interfaceMiniBlogApp_1_1Services_1_1IActivityLogger.html" title=" " alt="" coords="5,5,226,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="117,63,118,99,113,98,114,68"/>
+</map>

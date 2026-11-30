@@ -1,9 +1,9 @@
 <map id="MiniBlogApp.Pages.CreatePostModel" name="MiniBlogApp.Pages.CreatePostModel">
-<area shape="rect" id="Node000001" title=" " alt="" coords="126,108,319,148"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,13,99,38"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,43,192,106,189,110,82,47"/>
-<area shape="rect" id="Node000003" href="$interfaceMiniBlogApp_1_1Services_1_1IBlogStorage.html" title="Інтерфейс для роботи зі сховищем дописів." alt="" coords="123,5,323,45"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,59,225,108,220,108,220,59"/>
-<area shape="rect" id="Node000004" href="$interfaceMiniBlogApp_1_1Builders_1_1IPostBuilder.html" title=" " alt="" coords="347,5,544,45"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="392,53,265,110,263,106,390,49"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="125,123,317,168"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,98,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,48,192,121,187,124,82,53"/>
+<area shape="rect" id="Node000003" href="$interfaceMiniBlogApp_1_1Services_1_1IBlogStorage.html" title="Інтерфейс для роботи зі сховищем дописів." alt="" coords="121,5,320,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="223,64,223,124,218,121,219,68"/>
+<area shape="rect" id="Node000004" href="$interfaceMiniBlogApp_1_1Builders_1_1IPostBuilder.html" title=" " alt="" coords="344,5,540,50"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="396,57,321,101,271,125,270,120,318,97,391,59"/>
 </map>

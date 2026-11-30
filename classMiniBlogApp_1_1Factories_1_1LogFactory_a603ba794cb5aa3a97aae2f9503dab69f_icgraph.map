@@ -1,0 +1,13 @@
+<map id="MiniBlogApp.Factories.LogFactory.CreateLog" name="MiniBlogApp.Factories.LogFactory.CreateLog">
+<area shape="rect" id="Node000001" title=" " alt="" coords="310,144,502,189"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Services_1_1LoggingBlogStorageDecorator.html#a55b2432d1ca94f032b5de8c345326427" title="Додає коментар та створює лог через CommentLogFactory." alt="" coords="5,5,262,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="365,134,318,99,260,65,234,53,233,48,263,60,321,94,371,134"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Services_1_1LoggingBlogStorageDecorator.html#abeadadae5dd5f3739de2070ce0e3b378" title="Додає лайк та створює запис через LikeLogFactory." alt="" coords="24,75,243,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="298,141,224,123,224,117,303,139"/>
+<area shape="rect" id="Node000004" href="$classMiniBlogApp_1_1Services_1_1LoggingBlogStorageDecorator.html#a65badbb483325685a40b9830f533591d" title="Додає пост та створює запис у лог через PostLogFactory." alt="" coords="23,144,244,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="292,167,245,169,243,164,297,165"/>
+<area shape="rect" id="Node000005" href="$classMiniBlogApp_1_1Services_1_1LoggingBlogStorageDecorator.html#ace53cd8ce723ffec2906c536a0ba1f63" title="ПАТЕРН DECORATOR: Додаємо логування для методу відповідей." alt="" coords="19,213,248,258"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="298,194,225,215,223,210,303,192"/>
+<area shape="rect" id="Node000006" href="$classMiniBlogApp_1_1Services_1_1LoggingBlogStorageDecorator.html#a7c977b2f1d1ae250e9c5db2ae0d0412a" title="ПАТЕРН DECORATOR + COMMAND: Логуємо видалення лайку (Undo)." alt="" coords="10,283,257,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="371,198,321,238,263,273,234,285,232,279,260,268,318,234,366,200"/>
+</map>

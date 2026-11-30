@@ -1,0 +1,11 @@
+<map id="MiniBlogApp.Tests.ModerationTests.ModerationPipelineTests" name="MiniBlogApp.Tests.ModerationTests.ModerationPipelineTests">
+<area shape="rect" id="Node000001" title=" " alt="" coords="739,30,957,75"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Moderation_1_1ModerationQueue.html" title="Потокобезпечна черга ID постів, що чекають на модерацію (Producer/Consumer)." alt="" coords="5,24,265,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="280,36,289,35,416,28,520,29,715,37,741,41,736,41,715,42,520,34,416,34,289,41,281,41"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Moderation_1_1ModeratingBlogStorageDecorator.html" title="ПАТЕРН DECORATOR: відправляє нові та відредаговані пости на модерацію." alt="" coords="368,76,627,120"/>
+<area shape="poly" id="edge5_Node000003_Node000002" title=" " alt="" coords="280,64,370,79,365,80,280,69"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="642,77,736,67,741,66,643,82"/>
+<area shape="rect" id="Node000004" href="$interfaceMiniBlogApp_1_1Services_1_1IBlogStorage.html" title="Інтерфейс для роботи зі сховищем дописів." alt="" coords="35,102,235,147"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="250,114,370,107,364,108,250,119"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="250,142,297,144,343,140,389,131,431,121,436,121,390,136,344,146,297,149,250,147"/>
+</map>

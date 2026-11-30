@@ -1,0 +1,7 @@
+<map id="MiniBlogApp.Moderation.ModerationLogEntry" name="MiniBlogApp.Moderation.ModerationLogEntry">
+<area shape="rect" id="Node000001" title="Запис журналу про рішення модерації (Template Method з BaseLogEntry)." alt="" coords="5,191,265,235"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Services_1_1BaseLogEntry.html" title="ПАТЕРН TEMPLATE METHOD (Шаблонний метод)." alt="" coords="36,98,234,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,156,137,192,133,189,133,160"/>
+<area shape="rect" id="Node000003" href="$interfaceMiniBlogApp_1_1Services_1_1ILogEntry.html" title="Інтерфейс для об&#39;єктів записів у лог." alt="" coords="38,5,232,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="136,63,138,99,132,97,134,68"/>
+</map>

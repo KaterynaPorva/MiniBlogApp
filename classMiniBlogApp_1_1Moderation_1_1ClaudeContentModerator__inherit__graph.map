@@ -1,0 +1,5 @@
+<map id="MiniBlogApp.Moderation.ClaudeContentModerator" name="MiniBlogApp.Moderation.ClaudeContentModerator">
+<area shape="rect" id="Node000001" title="ПАТЕРН ADAPTER: адаптує Anthropic SDK (Claude) до інтерфейсу IContentModerator." alt="" coords="10,98,241,143"/>
+<area shape="rect" id="Node000002" href="$interfaceMiniBlogApp_1_1Moderation_1_1IContentModerator.html" title="ПАТЕРН STRATEGY: алгоритм модерації контенту." alt="" coords="5,5,246,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,64,128,99,123,97,124,68"/>
+</map>

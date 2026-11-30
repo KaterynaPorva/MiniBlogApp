@@ -1,0 +1,6 @@
+<map id="MiniBlogApp.Mcp.PostSummary" name="MiniBlogApp.Mcp.PostSummary">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,235,57"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="76,29,69,20,75,11,92,5,120,3,150,5,168,14,163,14,149,10,120,8,93,10,78,15,74,20,81,29"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Models_1_1Post.html#a287b07e1d213bbf68f0ab8a19d6595db" title="Отримання текстового статусу для виводу в UI." alt="" coords="283,21,473,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,41,269,43,264,43,235,46"/>
+</map>

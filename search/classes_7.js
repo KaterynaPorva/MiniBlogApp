@@ -1,17 +1,13 @@
 var searchData=
 [
-  ['parallelpostanalyticsstrategy_0',['ParallelPostAnalyticsStrategy',['../classMiniBlogApp_1_1Strategies_1_1ParallelPostAnalyticsStrategy.html',1,'MiniBlogApp::Strategies']]],
-  ['popularitysortstrategy_1',['PopularitySortStrategy',['../classMiniBlogApp_1_1Strategies_1_1PopularitySortStrategy.html',1,'MiniBlogApp::Strategies']]],
-  ['post_2',['Post',['../classMiniBlogApp_1_1Models_1_1Post.html',1,'MiniBlogApp::Models']]],
-  ['postanalyticsmodel_3',['PostAnalyticsModel',['../classMiniBlogApp_1_1Pages_1_1PostAnalyticsModel.html',1,'MiniBlogApp::Pages']]],
-  ['postanalyticsstrategytests_4',['PostAnalyticsStrategyTests',['../classMiniBlogApp_1_1Tests_1_1StrategiesTests_1_1PostAnalyticsStrategyTests.html',1,'MiniBlogApp::Tests::StrategiesTests']]],
-  ['postanalyzer_5',['postanalyzer',['../classMiniBlogApp_1_1Services_1_1PostAnalyzer.html',1,'MiniBlogApp.Services.PostAnalyzer&lt; T &gt;'],['../classPostAnalyzer.html',1,'PostAnalyzer&lt; T &gt;']]],
-  ['postanalyzertests_6',['PostAnalyzerTests',['../classMiniBlogApp_1_1Tests_1_1UtilsTests_1_1PostAnalyzerTests.html',1,'MiniBlogApp::Tests::UtilsTests']]],
-  ['postbackupdto_7',['PostBackupDto',['../classMiniBlogApp_1_1Services_1_1ConcurrentBlogStorage_1_1PostBackupDto.html',1,'MiniBlogApp::Services::ConcurrentBlogStorage']]],
-  ['postbuilder_8',['PostBuilder',['../classMiniBlogApp_1_1Builders_1_1PostBuilder.html',1,'MiniBlogApp::Builders']]],
-  ['postlogfactory_9',['PostLogFactory',['../classMiniBlogApp_1_1Factories_1_1PostLogFactory.html',1,'MiniBlogApp::Factories']]],
-  ['postlogger_10',['PostLogger',['../classMiniBlogApp_1_1Services_1_1PostLogger.html',1,'MiniBlogApp::Services']]],
-  ['poststatsutilstests_11',['PostStatsUtilsTests',['../classMiniBlogApp_1_1Tests_1_1UtilsTests_1_1PostStatsUtilsTests.html',1,'MiniBlogApp::Tests::UtilsTests']]],
-  ['privacymodel_12',['privacymodel',['../classMiniBlogApp_1_1Pages_1_1PrivacyModel.html',1,'MiniBlogApp.Pages.PrivacyModel'],['../classPrivacyModel.html',1,'PrivacyModel']]],
-  ['publishedstate_13',['PublishedState',['../classMiniBlogApp_1_1States_1_1PublishedState.html',1,'MiniBlogApp::States']]]
+  ['markdigadapter_0',['MarkdigAdapter',['../classMiniBlogApp_1_1Services_1_1MarkdigAdapter.html',1,'MiniBlogApp::Services']]],
+  ['mcpauthtests_1',['McpAuthTests',['../classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1McpAuthTests.html',1,'MiniBlogApp::Tests::ModerationTests']]],
+  ['moderatingblogstoragedecorator_2',['ModeratingBlogStorageDecorator',['../classMiniBlogApp_1_1Moderation_1_1ModeratingBlogStorageDecorator.html',1,'MiniBlogApp::Moderation']]],
+  ['moderationbackgroundservice_3',['ModerationBackgroundService',['../classMiniBlogApp_1_1Moderation_1_1ModerationBackgroundService.html',1,'MiniBlogApp::Moderation']]],
+  ['moderationlogentry_4',['ModerationLogEntry',['../classMiniBlogApp_1_1Moderation_1_1ModerationLogEntry.html',1,'MiniBlogApp::Moderation']]],
+  ['moderationoptions_5',['ModerationOptions',['../classMiniBlogApp_1_1Moderation_1_1ModerationOptions.html',1,'MiniBlogApp::Moderation']]],
+  ['moderationpipelinetests_6',['ModerationPipelineTests',['../classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html',1,'MiniBlogApp::Tests::ModerationTests']]],
+  ['moderationqueue_7',['ModerationQueue',['../classMiniBlogApp_1_1Moderation_1_1ModerationQueue.html',1,'MiniBlogApp::Moderation']]],
+  ['moderationstate_8',['ModerationState',['../classMiniBlogApp_1_1States_1_1ModerationState.html',1,'MiniBlogApp::States']]],
+  ['mypostsmodel_9',['MyPostsModel',['../classMiniBlogApp_1_1Pages_1_1MyPostsModel.html',1,'MiniBlogApp::Pages']]]
 ];

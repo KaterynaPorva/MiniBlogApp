@@ -10,7 +10,9 @@ var classMiniBlogApp_1_1Models_1_1Post =
     [ "Content", "classMiniBlogApp_1_1Models_1_1Post.html#a8cad2b471c7ac338a1a4446312124984", null ],
     [ "CreatedAt", "classMiniBlogApp_1_1Models_1_1Post.html#a3ce25818c0094c83959428a7580f0434", null ],
     [ "Id", "classMiniBlogApp_1_1Models_1_1Post.html#aed12d5230a2d68cc56806aec2c451604", null ],
+    [ "IsVisibleInFeed", "classMiniBlogApp_1_1Models_1_1Post.html#a0dc1baebd223db025b37d1fb50a91b71", null ],
     [ "Likes", "classMiniBlogApp_1_1Models_1_1Post.html#a34fd3c3a4ddb7c5e811d642d84fb3057", null ],
+    [ "Moderation", "classMiniBlogApp_1_1Models_1_1Post.html#aab0d7fd0ab2f484f263912a83b9449c8", null ],
     [ "State", "classMiniBlogApp_1_1Models_1_1Post.html#a6a6869343ceb70bbd1074b6ac1226fff", null ],
     [ "Title", "classMiniBlogApp_1_1Models_1_1Post.html#a63b6000027871dce360ffd886f013b4b", null ],
     [ "TotalCommentsCount", "classMiniBlogApp_1_1Models_1_1Post.html#ae2c66c88a13b5bc88c2725209f3e0b01", null ]

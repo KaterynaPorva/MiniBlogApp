@@ -1,0 +1,5 @@
+<map id="MiniBlogApp.Services.LoggingBlogStorageDecorator.RemoveLike" name="MiniBlogApp.Services.LoggingBlogStorageDecorator.RemoveLike">
+<area shape="rect" id="Node000001" title="ПАТЕРН DECORATOR + COMMAND: Логуємо видалення лайку (Undo)." alt="" coords="5,5,253,50"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Factories_1_1LogFactory.html#a603ba794cb5aa3a97aae2f9503dab69f" title=" " alt="" coords="301,5,493,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="253,25,288,28,282,28,253,30"/>
+</map>

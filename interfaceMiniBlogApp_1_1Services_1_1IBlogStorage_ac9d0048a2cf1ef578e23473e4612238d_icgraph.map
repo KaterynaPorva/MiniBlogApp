@@ -1,0 +1,9 @@
+<map id="MiniBlogApp.Services.IBlogStorage.AddPost" name="MiniBlogApp.Services.IBlogStorage.AddPost">
+<area shape="rect" id="Node000001" title=" " alt="" coords="614,65,813,110"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Tests_1_1ServiceTests_1_1ConcurrentBlogStorageTests.html#aa295c73eefde3e6531092a7e7afc596b" title=" " alt="" coords="287,5,566,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="596,70,566,68,566,63,601,70"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Services_1_1BotSimulationService.html#ad02ffe5791d68820fe03acc96d82d5a9" title=" " alt="" coords="292,108,560,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="601,104,561,113,561,107,596,105"/>
+<area shape="rect" id="Node000004" href="$classMiniBlogApp_1_1Services_1_1BotSimulationService.html#ab27d5abb9814f8ffdda8a3c0c1e6c7bd" title=" " alt="" coords="5,108,239,152"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="274,130,239,133,239,127,279,130"/>
+</map>

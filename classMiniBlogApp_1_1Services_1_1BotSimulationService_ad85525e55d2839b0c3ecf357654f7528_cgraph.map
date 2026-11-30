@@ -1,0 +1,9 @@
+<map id="MiniBlogApp.Services.BotSimulationService.SimulateActivity" name="MiniBlogApp.Services.BotSimulationService.SimulateActivity">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,75,257,119"/>
+<area shape="rect" id="Node000002" href="$interfaceMiniBlogApp_1_1Services_1_1IBlogStorage.html#aa650fd3cd6a9aa13636b48a36eb428c8" title=" " alt="" coords="305,5,504,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,71,301,53,296,55,223,77"/>
+<area shape="rect" id="Node000003" href="$interfaceMiniBlogApp_1_1Services_1_1IBlogStorage.html#ac751b276a47753fbb14ef93b32884e3b" title=" " alt="" coords="305,75,504,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="257,94,291,96,286,98,257,100"/>
+<area shape="rect" id="Node000004" href="$interfaceMiniBlogApp_1_1Services_1_1IBlogStorage.html#af96d61df19b676cd7d17dc1e59961858" title=" " alt="" coords="305,144,504,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="222,117,301,139,296,140,222,123"/>
+</map>

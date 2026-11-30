@@ -1,8 +1,9 @@
 <map id="/home/runner/work/MiniBlogApp/MiniBlogApp/MiniBlogApp.Tests" name="/home/runner/work/MiniBlogApp/MiniBlogApp/MiniBlogApp.Tests">
-<area shape="rect" id="node2" href="dir_88f5ed73c0f6fd866c8796a285ab09f0.html" title="LoggerTests" alt="" coords="420,63,519,88"/>
-<area shape="rect" id="node3" href="dir_f9f6226c04f5334391c0fdc9803e591f.html" title="ServiceTests" alt="" coords="293,63,395,88"/>
-<area shape="rect" id="node4" href="dir_ed467222077ce2785e4e87bb355e83ee.html" title="StrategiesTests" alt="" coords="147,63,269,88"/>
-<area shape="rect" id="node5" href="dir_921bc3dc0e26d35f80798bd98804292f.html" title="UtilsTests" alt="" coords="37,63,123,88"/>
-<area shape="rect" id="clust2" href="dir_7d03b5449723c76eb14a58da4b8adecb.html" alt="" coords="27,52,695,99"/>
-<area shape="rect" id="clust1" href="dir_58dba0c553e6e625f4c6ce65672d7ee5.html" title="MiniBlogApp" alt="" coords="16,16,705,109"/>
+<area shape="rect" id="node2" href="dir_88f5ed73c0f6fd866c8796a285ab09f0.html" title="LoggerTests" alt="" coords="203,65,301,93"/>
+<area shape="rect" id="node3" href="dir_772c3ce3fbbbeec20c44ceb4d5ceadcc.html" title="ModerationTests" alt="" coords="325,65,454,93"/>
+<area shape="rect" id="node4" href="dir_f9f6226c04f5334391c0fdc9803e591f.html" title="ServiceTests" alt="" coords="478,65,580,93"/>
+<area shape="rect" id="node5" href="dir_ed467222077ce2785e4e87bb355e83ee.html" title="StrategiesTests" alt="" coords="605,65,726,93"/>
+<area shape="rect" id="node6" href="dir_921bc3dc0e26d35f80798bd98804292f.html" title="UtilsTests" alt="" coords="750,65,834,93"/>
+<area shape="rect" id="clust2" href="dir_7d03b5449723c76eb14a58da4b8adecb.html" alt="" coords="27,54,845,103"/>
+<area shape="rect" id="clust1" href="dir_58dba0c553e6e625f4c6ce65672d7ee5.html" title="MiniBlogApp" alt="" coords="16,16,856,114"/>
 </map>

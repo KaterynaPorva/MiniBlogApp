@@ -1,0 +1,12 @@
+<map id="MiniBlogApp.Tests.ModerationTests.ModerationPipelineTests.RejectedPostReturnsToDraftAndIsHidden" name="MiniBlogApp.Tests.ModerationTests.ModerationPipelineTests.RejectedPostReturnsToDraftAndIsHidden">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,125,284,186"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#a8170d0d372c82469f6e04724e690718e" title=" " alt="" coords="337,5,611,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="199,122,261,90,331,60,356,54,351,56,333,65,263,95,201,127"/>
+<area shape="rect" id="Node000003" href="$namespaceMiniBlogApp_1_1Moderation.html#aba7d259c1b4955adb04b6b0c55df9967" title="Рішення модерації для одного поста." alt="" coords="344,99,604,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="283,138,331,135,326,137,285,144"/>
+<area shape="rect" id="Node000004" href="$classMiniBlogApp_1_1Moderation_1_1PostModerationProcessor.html#a3c1989e7e267bd48d6675631ef199880" title=" " alt="" coords="349,168,599,213"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="284,168,336,175,331,176,284,173"/>
+<area shape="rect" id="Node000005" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#a13b4d130bf0ff08a9342294f629b4dd0" title=" " alt="" coords="332,237,616,282"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="224,184,332,222,361,233,356,233,331,228,223,190"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="412,97,410,88,421,79,442,74,474,72,509,74,532,83,526,84,508,80,474,77,443,79,423,84,415,90,417,99"/>
+</map>

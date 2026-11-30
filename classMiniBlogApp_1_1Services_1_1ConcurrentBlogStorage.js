@@ -1,7 +1,7 @@
 var classMiniBlogApp_1_1Services_1_1ConcurrentBlogStorage =
 [
-    [ "CommentBackupDto", "classMiniBlogApp_1_1Services_1_1ConcurrentBlogStorage_1_1CommentBackupDto.html", "classMiniBlogApp_1_1Services_1_1ConcurrentBlogStorage_1_1CommentBackupDto" ],
     [ "PostBackupDto", "classMiniBlogApp_1_1Services_1_1ConcurrentBlogStorage_1_1PostBackupDto.html", "classMiniBlogApp_1_1Services_1_1ConcurrentBlogStorage_1_1PostBackupDto" ],
+    [ "CommentBackupDto", "classMiniBlogApp_1_1Services_1_1ConcurrentBlogStorage_1_1CommentBackupDto.html", "classMiniBlogApp_1_1Services_1_1ConcurrentBlogStorage_1_1CommentBackupDto" ],
     [ "AddComment", "classMiniBlogApp_1_1Services_1_1ConcurrentBlogStorage.html#a42502a7b8be8d6f7b86becfcc137dc7e", null ],
     [ "AddLike", "classMiniBlogApp_1_1Services_1_1ConcurrentBlogStorage.html#a92b6cb494c8d391b818f5e1326e4d92e", null ],
     [ "AddPost", "classMiniBlogApp_1_1Services_1_1ConcurrentBlogStorage.html#a5fe743ad8165d5963425e3734f2305ce", null ],

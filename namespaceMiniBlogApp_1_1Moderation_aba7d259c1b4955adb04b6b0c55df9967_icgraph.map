@@ -1,0 +1,43 @@
+<map id="MiniBlogApp.Moderation.ModerationResult" name="MiniBlogApp.Moderation.ModerationResult">
+<area shape="rect" id="Node000001" title="Рішення модерації для одного поста." alt="" coords="669,560,928,605"/>
+<area shape="poly" id="edge11_Node000001_Node000001" title=" " alt="" coords="851,546,833,542,799,539,768,541,748,546,740,552,742,561,737,559,735,550,746,541,767,536,799,534,834,536,857,545"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#a984ca0a27fdb642d257c854e8be1950d" title=" " alt="" coords="334,5,606,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="793,544,782,452,771,392,755,327,733,260,703,195,666,134,619,81,606,70,606,64,623,77,670,131,708,192,738,258,760,325,776,390,787,451,798,546"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#aca424386ebf5d55735db1af9bb61dbae" title=" " alt="" coords="328,91,612,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="790,545,774,467,744,364,721,310,693,258,660,209,619,166,606,156,606,150,623,162,664,205,698,255,726,308,749,362,780,466,795,546"/>
+<area shape="rect" id="Node000004" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#a37b9ace349b622fb5e178ca1a013957b" title=" " alt="" coords="339,176,601,238"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="786,545,765,482,732,403,709,361,683,321,653,284,619,252,602,239,601,234,623,247,657,280,688,318,714,358,736,400,770,480,791,546"/>
+<area shape="rect" id="Node000005" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ResilientContentModeratorTests.html#a83243f3917fbba31b18fe4167d573cb1" title=" " alt="" coords="326,261,614,323"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="779,546,754,500,719,443,674,385,648,360,619,337,603,326,602,321,623,333,651,356,677,382,723,439,759,497,784,547"/>
+<area shape="rect" id="Node000006" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#a1ec003a9c5b9d9fe040b1610e0a8f246" title=" " alt="" coords="330,347,610,408"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="767,549,704,485,663,451,620,422,598,412,598,406,622,418,667,447,707,481,772,549"/>
+<area shape="rect" id="Node000007" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ResilientContentModeratorTests.html#a094b047a9fded3ff7dd04ba5e5bda82f" title=" " alt="" coords="353,432,586,494"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="733,554,620,508,588,497,586,492,622,503,739,553"/>
+<area shape="rect" id="Node000008" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#af7736ed18d17e5bd60d8e3f29fb8fdcf" title=" " alt="" coords="339,517,600,579"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="651,568,601,565,600,559,656,567"/>
+<area shape="rect" id="Node000009" href="$classMiniBlogApp_1_1Moderation_1_1ClaudeContentModerator.html#a0f362140de2493c71a9fe9e79e0eb50f" title=" " alt="" coords="16,594,260,638"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="652,592,261,613,259,607,655,588"/>
+<area shape="rect" id="Node000010" href="$classMiniBlogApp_1_1Moderation_1_1KeywordContentModerator.html#a09abc3f9c5cc1ee521ecdd1043b5f8f2" title=" " alt="" coords="348,654,592,698"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="704,611,622,637,556,656,554,651,620,632,708,609"/>
+<area shape="rect" id="Node000011" href="$classMiniBlogApp_1_1Moderation_1_1ModerationLogEntry.html#a650e48db07d620d378db1af5bc29df0d" title=" " alt="" coords="340,723,600,768"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="764,614,700,667,662,692,622,713,592,725,589,720,620,708,660,687,697,663,760,617"/>
+<area shape="rect" id="Node000012" href="$classMiniBlogApp_1_1Moderation_1_1ClaudeContentModerator.html#ac9f6c75ead961a50724a4747aa9fa695" title="Перетворює JSON&#45;відповідь моделі на ModerationResult." alt="" coords="355,792,585,837"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="778,616,751,658,715,702,672,746,622,782,587,799,584,794,620,778,668,742,711,699,747,655,774,620"/>
+<area shape="rect" id="Node000018" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#ac17a595870db17d96c3f0f3fc04d4827" title=" " alt="" coords="331,861,609,923"/>
+<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="785,618,761,673,726,735,680,798,652,827,623,852,604,863,602,858,619,847,649,823,676,795,721,732,757,670,781,622"/>
+<area shape="rect" id="Node000019" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#a35a1ef19b0c6932063081c561ff082a4" title=" " alt="" coords="319,948,621,1026"/>
+<area shape="poly" id="edge20_Node000001_Node000019" title=" " alt="" coords="790,618,771,688,738,773,715,817,689,860,658,901,623,937,606,949,604,944,619,933,654,897,684,857,711,814,733,770,766,686,787,622"/>
+<area shape="rect" id="Node000020" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ResilientContentModeratorTests.html#a8e2351f973c13afe795648a1a62b09b8" title=" " alt="" coords="353,1051,586,1112"/>
+<area shape="poly" id="edge21_Node000001_Node000020" title=" " alt="" coords="795,619,783,707,753,819,730,879,702,937,666,992,623,1040,588,1062,586,1057,619,1035,662,988,697,935,726,877,748,818,777,706,792,623"/>
+<area shape="poly" id="edge13_Node000012_Node000009" title=" " alt="" coords="338,795,317,782,303,766,296,749,292,716,288,683,282,668,269,653,255,642,254,637,272,649,286,665,293,682,297,715,301,748,307,763,320,778,343,795"/>
+<area shape="rect" id="Node000013" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ClaudeVerdictParsingTests.html#a01c297a5c8f453b8a3f9354b83a48656" title=" " alt="" coords="22,663,254,724"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="337,790,317,782,302,772,292,760,283,749,269,738,249,728,248,722,272,734,287,745,296,757,306,768,320,778,342,789"/>
+<area shape="rect" id="Node000014" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ClaudeVerdictParsingTests.html#a0cd6e938cd022317e7c70dd0d5c28b11" title=" " alt="" coords="22,748,254,810"/>
+<area shape="poly" id="edge15_Node000012_Node000014" title=" " alt="" coords="337,802,255,794,254,789,342,799"/>
+<area shape="rect" id="Node000015" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ClaudeVerdictParsingTests.html#af5415c0fb4c4e66d56198655a1764a6b" title=" " alt="" coords="5,833,271,895"/>
+<area shape="poly" id="edge16_Node000012_Node000015" title=" " alt="" coords="337,836,272,847,270,842,342,833"/>
+<area shape="rect" id="Node000016" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ClaudeVerdictParsingTests.html#a922b02d643ef5ee5c29e1ed0f9f4f4f3" title=" " alt="" coords="22,919,254,980"/>
+<area shape="poly" id="edge17_Node000012_Node000016" title=" " alt="" coords="338,840,320,852,305,865,297,879,288,894,272,909,253,920,250,916,269,905,284,891,292,876,301,861,317,847,343,837"/>
+<area shape="rect" id="Node000017" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ClaudeVerdictParsingTests.html#a27c2f52e6f49592bd0d193ec5d817274" title=" " alt="" coords="22,1004,254,1066"/>
+<area shape="poly" id="edge18_Node000012_Node000017" title=" " alt="" coords="338,836,320,851,307,868,300,885,297,920,294,957,287,976,273,994,256,1007,253,1003,269,990,282,973,289,956,291,920,294,884,302,865,317,848,343,833"/>
+</map>

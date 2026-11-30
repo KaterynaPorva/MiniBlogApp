@@ -1,0 +1,15 @@
+<map id="MiniBlogApp.Moderation.PostModerationProcessor.ProcessAsync" name="MiniBlogApp.Moderation.PostModerationProcessor.ProcessAsync">
+<area shape="rect" id="Node000001" title=" " alt="" coords="356,227,606,272"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#aca424386ebf5d55735db1af9bb61dbae" title=" " alt="" coords="15,5,298,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="451,216,390,148,350,112,306,81,286,70,285,65,309,77,354,108,394,144,457,215"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#a37b9ace349b622fb5e178ca1a013957b" title=" " alt="" coords="25,91,288,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="423,220,368,194,307,167,276,155,275,150,309,162,371,189,428,219"/>
+<area shape="rect" id="Node000004" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#a1ec003a9c5b9d9fe040b1610e0a8f246" title=" " alt="" coords="16,176,297,238"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="338,232,297,228,296,223,343,230"/>
+<area shape="rect" id="Node000005" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#af7736ed18d17e5bd60d8e3f29fb8fdcf" title=" " alt="" coords="26,261,287,323"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="338,269,289,277,287,272,342,267"/>
+<area shape="rect" id="Node000006" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#ac17a595870db17d96c3f0f3fc04d4827" title=" " alt="" coords="17,347,296,408"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="423,281,371,310,309,337,277,349,275,344,307,332,368,305,428,278"/>
+<area shape="rect" id="Node000007" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ModerationPipelineTests.html#a35a1ef19b0c6932063081c561ff082a4" title=" " alt="" coords="5,433,308,512"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="455,282,393,354,353,391,309,422,287,435,285,430,306,418,349,386,389,350,451,285"/>
+</map>

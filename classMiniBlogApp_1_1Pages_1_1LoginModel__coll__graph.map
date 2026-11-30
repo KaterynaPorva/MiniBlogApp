@@ -1,7 +1,7 @@
 <map id="MiniBlogApp.Pages.LoginModel" name="MiniBlogApp.Pages.LoginModel">
-<area shape="rect" id="Node000001" title=" " alt="" coords="23,108,249,133"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,13,99,38"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,46,128,106,124,110,69,50"/>
-<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Services_1_1UserService.html" title="Service for managing blog users and authentication." alt="" coords="123,5,320,45"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="197,57,149,109,145,106,193,53"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="23,123,248,151"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,98,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,52,128,122,123,123,70,56"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Services_1_1UserService.html" title="Service for managing blog users and authentication." alt="" coords="121,5,318,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="196,62,147,125,144,121,190,63"/>
 </map>

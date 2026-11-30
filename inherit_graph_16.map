@@ -1,3 +1,9 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classMiniBlogApp_1_1Services_1_1BackupService.html" title=" " alt="" coords="5,5,220,45"/>
+<area shape="rect" id="Node000000" href="$interfaceMiniBlogApp_1_1Moderation_1_1IContentModerator.html" title="ПАТЕРН STRATEGY: алгоритм модерації контенту." alt="" coords="5,75,246,119"/>
+<area shape="rect" id="Node000001" href="$classMiniBlogApp_1_1Moderation_1_1ClaudeContentModerator.html" title="ПАТЕРН ADAPTER: адаптує Anthropic SDK (Claude) до інтерфейсу IContentModerator." alt="" coords="300,5,530,50"/>
+<area shape="poly" id="edge10_Node000000_Node000001" title=" " alt="" coords="236,68,321,50,316,52,238,73"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Moderation_1_1KeywordContentModerator.html" title="Детермінований модератор на правилах." alt="" coords="294,75,536,119"/>
+<area shape="poly" id="edge11_Node000000_Node000002" title=" " alt="" coords="261,94,296,96,291,98,262,100"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Moderation_1_1ResilientContentModerator.html" title="ПАТЕРН DECORATOR: додає тайм&#45;аут і fallback до будь&#45;якого IContentModerator." alt="" coords="294,144,536,189"/>
+<area shape="poly" id="edge12_Node000000_Node000003" title=" " alt="" coords="237,121,321,143,316,144,236,126"/>
 </map>

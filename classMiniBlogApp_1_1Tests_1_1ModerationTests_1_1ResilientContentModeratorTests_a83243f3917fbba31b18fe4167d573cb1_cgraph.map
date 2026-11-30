@@ -1,0 +1,10 @@
+<map id="MiniBlogApp.Tests.ModerationTests.ResilientContentModeratorTests.DoesNotSwallowCallerCancellation" name="MiniBlogApp.Tests.ModerationTests.ResilientContentModeratorTests.DoesNotSwallowCallerCancellation">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,83,293,144"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ResilientContentModeratorTests.html#a3a8a5cc8c246a9ef5a3524850df7af8f" title=" " alt="" coords="354,5,587,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="279,80,341,67,336,69,281,85"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Moderation_1_1ResilientContentModerator.html#add55f3397bd896d47c68b917d35a87a5" title=" " alt="" coords="349,91,592,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="292,111,336,113,331,114,293,116"/>
+<area shape="rect" id="Node000004" href="$namespaceMiniBlogApp_1_1Moderation.html#aba7d259c1b4955adb04b6b0c55df9967" title="Рішення модерації для одного поста." alt="" coords="341,184,600,229"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="258,142,379,179,374,180,257,148"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="410,182,408,174,418,165,439,160,470,158,505,160,527,170,522,169,504,166,470,163,440,165,421,170,413,176,415,185"/>
+</map>

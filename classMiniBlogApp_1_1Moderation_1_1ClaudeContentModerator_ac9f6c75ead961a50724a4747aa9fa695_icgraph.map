@@ -1,0 +1,15 @@
+<map id="MiniBlogApp.Moderation.ClaudeContentModerator.ParseVerdict" name="MiniBlogApp.Moderation.ClaudeContentModerator.ParseVerdict">
+<area shape="rect" id="Node000001" title="Перетворює JSON&#45;відповідь моделі на ModerationResult." alt="" coords="319,211,549,255"/>
+<area shape="rect" id="Node000002" href="$classMiniBlogApp_1_1Moderation_1_1ClaudeContentModerator.html#a0f362140de2493c71a9fe9e79e0eb50f" title=" " alt="" coords="16,5,260,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="406,198,349,131,311,95,269,65,247,53,246,48,272,60,315,91,353,127,411,198"/>
+<area shape="rect" id="Node000003" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ClaudeVerdictParsingTests.html#a01c297a5c8f453b8a3f9354b83a48656" title=" " alt="" coords="22,74,254,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="378,204,270,150,242,139,241,134,272,145,383,202"/>
+<area shape="rect" id="Node000004" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ClaudeVerdictParsingTests.html#a0cd6e938cd022317e7c70dd0d5c28b11" title=" " alt="" coords="22,160,254,221"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="301,215,255,210,254,205,306,213"/>
+<area shape="rect" id="Node000005" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ClaudeVerdictParsingTests.html#af5415c0fb4c4e66d56198655a1764a6b" title=" " alt="" coords="5,245,271,306"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="301,253,272,259,270,254,306,251"/>
+<area shape="rect" id="Node000006" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ClaudeVerdictParsingTests.html#a922b02d643ef5ee5c29e1ed0f9f4f4f3" title=" " alt="" coords="22,330,254,392"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="378,265,272,321,243,332,241,327,270,316,383,262"/>
+<area shape="rect" id="Node000007" href="$classMiniBlogApp_1_1Tests_1_1ModerationTests_1_1ClaudeVerdictParsingTests.html#a27c2f52e6f49592bd0d193ec5d817274" title=" " alt="" coords="22,416,254,477"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="410,266,352,338,314,375,272,406,251,417,249,412,269,401,311,371,348,335,406,269"/>
+</map>
