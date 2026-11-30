@@ -1,210 +1,129 @@
 ﻿<!DOCTYPE html>
+@{
+    var blogName = BlogSettings.Instance.BlogName;
+    var username = Context.Session.GetString("Username");
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+
+    string NavClass(params string[] pages) =>
+        pages.Any(p => string.Equals(p, currentPage, StringComparison.OrdinalIgnoreCase)) ? "nav-link active" : "nav-link";
+}
 <html lang="uk" data-bs-theme="light">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - @MiniBlogApp.Models.BlogSettings.Instance.BlogName</title>
+    <title>@ViewData["Title"] · @blogName</title>
+
+    <!-- Тему ставимо до відмальовки сторінки, щоб не було «спалаху» світлої теми -->
+    <script>
+        (function () {
+            var saved = localStorage.getItem('theme');
+            var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-bs-theme', theme);
+        })();
+    </script>
+
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="~/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="~/img/apple-touch-icon.png" />
+    <meta name="theme-color" content="#b0532a" />
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+    @await RenderSectionAsync("Head", required: false)
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/MiniBlogApp.styles.css" asp-append-version="true" />
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-
-    <style>
-            /* === БАЗОВІ СТИЛІ (Світла тема) === */
-            body {
-                background-color: #5C4033; /* темно-коричневий фон */
-                color: #333;
-                font-family: Arial, sans-serif;
-                margin: 0;
-                padding: 0;
-                display: flex;
-                flex-direction: column;
-                min-height: 100vh;
-                transition: background-color 0.3s, color 0.3s; /* Плавна зміна кольорів */
-            }
-
-            header {
-                background-color: #f5f5dc; /* молочний */
-                box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-                text-align: center;
-                padding: 15px 0;
-                font-size: 24px;
-                font-weight: bold;
-                color: #5C4033;
-                position: relative; /* Для позиціонування кнопки теми */
-                transition: background-color 0.3s, color 0.3s;
-            }
-
-            main {
-                flex: 1;
-                background-color: #ffffff;
-                border-radius: 16px;
-                box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-                padding: 30px;
-                max-width: 900px;
-                margin: 40px auto;
-                width: 100%;
-                transition: background-color 0.3s, color 0.3s;
-            }
-
-            footer {
-                background-color: #f5f5dc;
-                color: #5C4033;
-                text-align: center;
-                padding: 10px 0;
-                font-size: 14px;
-                border-top: 1px solid #ccc;
-                transition: background-color 0.3s, color 0.3s;
-            }
-
-                footer a {
-                    color: #5C4033;
-                    text-decoration: none;
-                }
-
-                    footer a:hover {
-                        text-decoration: underline;
-                    }
-
-            /* Кнопка перемикання теми */
-            .theme-toggle-btn {
-                position: absolute;
-                right: 20px;
-                top: 50%;
-                transform: translateY(-50%);
-                background: none;
-                border: 2px solid #5C4033;
-                color: #5C4033;
-                padding: 4px 10px;
-                border-radius: 20px;
-                cursor: pointer;
-                font-size: 16px;
-                transition: all 0.3s;
-            }
-
-                .theme-toggle-btn:hover {
-                    background-color: #5C4033;
-                    color: #f5f5dc;
-                }
-
-            /* === ТЕМНА ТЕМА === */
-            [data-bs-theme="dark"] body {
-                background-color: #1a1a1a; /* Темно-сірий фон сторінки */
-                color: #e0e0e0;
-            }
-
-            [data-bs-theme="dark"] header,
-            [data-bs-theme="dark"] footer {
-                background-color: #2d2d2d; /* Темніший хедер/футер */
-                color: #e0e0e0;
-                border-color: #444;
-            }
-
-            [data-bs-theme="dark"] main {
-                background-color: #2b2b2b; /* Темний блок для контенту */
-                box-shadow: 0 4px 8px rgba(0,0,0,0.5);
-                color: #e0e0e0;
-            }
-
-            [data-bs-theme="dark"] footer a {
-                color: #90caf9; /* Блакитні посилання у футері */
-            }
-
-            [data-bs-theme="dark"] .theme-toggle-btn {
-                border-color: #e0e0e0;
-                color: #e0e0e0;
-            }
-
-                [data-bs-theme="dark"] .theme-toggle-btn:hover {
-                    background-color: #e0e0e0;
-                    color: #2d2d2d;
-                }
-    </style>
 </head>
 <body>
-    <header>
-        @MiniBlogApp.Models.BlogSettings.Instance.BlogName
-        <button class="theme-toggle-btn" id="theme-toggle" title="Перемкнути тему">🌓 Тема</button>
+    <header class="mb-header">
+        <nav class="navbar navbar-expand-xl">
+            <div class="container mb-container">
+                <a class="mb-brand" asp-page="/Index">
+                    <img src="~/img/logo.svg" alt="" />
+                    <span>@blogName</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mb-nav"
+                        aria-controls="mb-nav" aria-expanded="false" aria-label="Меню">
+                    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mb-nav">
+                    <ul class="navbar-nav mb-nav mx-xl-auto gap-xl-1 mt-3 mt-xl-0">
+                        <li class="nav-item"><a class="@NavClass("/Index", "/ViewPost")" asp-page="/Index">Стрічка</a></li>
+                        @if (username != null)
+                        {
+                            <li class="nav-item"><a class="@NavClass("/MyPosts", "/EditPost")" asp-page="/MyPosts">Мої пости</a></li>
+                        }
+                        <li class="nav-item"><a class="@NavClass("/PostAnalytics")" asp-page="/PostAnalytics">Аналітика</a></li>
+                        @if (username != null)
+                        {
+                            <li class="nav-item"><a class="@NavClass("/Logs")" asp-page="/Logs">Журнал</a></li>
+                            <li class="nav-item"><a class="@NavClass("/Settings")" asp-page="/Settings">Налаштування</a></li>
+                        }
+                    </ul>
+
+                    <div class="d-flex align-items-center flex-wrap gap-2 my-3 my-xl-0">
+                        @if (username != null)
+                        {
+                            <a class="mb-btn mb-btn-primary" asp-page="/CreatePost">＋ Новий пост</a>
+                            <span class="mb-user ms-xl-2" title="Ви увійшли як @username">
+                                <span class="mb-avatar mb-avatar-sm">@username[..1]</span>
+                                <span class="d-xl-none d-xxl-inline">@username</span>
+                            </span>
+                            <form method="post" asp-page="/Logout" class="m-0">
+                                <button type="submit" class="mb-btn mb-btn-ghost mb-btn-sm">Вийти</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="mb-btn mb-btn-primary" asp-page="/Login">Увійти</a>
+                        }
+                        <button class="mb-icon-btn" id="theme-toggle" type="button" title="Перемкнути тему" aria-label="Перемкнути тему">
+                            <span class="theme-icon-light">🌙</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
     </header>
 
-    <main role="main">
-        @RenderBody()
+    <main role="main" class="mb-main">
+        <div class="container mb-container">
+            @RenderBody()
+        </div>
     </main>
 
-    <footer>
-        @MiniBlogApp.Models.BlogSettings.Instance.FooterText - <a asp-page="/Privacy">Privacy</a>
+    <footer class="mb-footer">
+        <div class="container mb-container d-flex flex-wrap align-items-center gap-3">
+            <span class="d-inline-flex align-items-center gap-2">
+                <img src="~/img/logo.svg" alt="" width="20" height="20" />
+                @BlogSettings.Instance.FooterText
+            </span>
+            <a asp-page="/Privacy">Конфіденційність</a>
+        </div>
     </footer>
 
-    <button id="btn-scroll-top" class="btn btn-secondary shadow"
-            style="display: none; position: fixed; bottom: 30px; right: 30px; border-radius: 50%; width: 50px; height: 50px; z-index: 1000; font-size: 20px; opacity: 0.8;">
-        ↑
-    </button>
+    <button id="btn-scroll-top" class="mb-scroll-top" type="button" aria-label="Нагору">↑</button>
 
     @await Component.InvokeAsync("NToastNotify")
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
 
-    <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                // --- 1. ТЕМНА/СВІТЛА ТЕМА ---
-                const themeToggleBtn = document.getElementById('theme-toggle');
-                const htmlElement = document.documentElement;
-
-                // Читаємо збережену тему (або ставимо світлу за замовчуванням)
-                const savedTheme = localStorage.getItem('theme') || 'light';
-                htmlElement.setAttribute('data-bs-theme', savedTheme);
-
-                themeToggleBtn.addEventListener('click', () => {
-                    const currentTheme = htmlElement.getAttribute('data-bs-theme');
-                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                
-                    // Змінюємо тему
-                    htmlElement.setAttribute('data-bs-theme', newTheme);
-                    // Зберігаємо вибір у браузері
-                    localStorage.setItem('theme', newTheme);
-                });
-
-                // --- 2. КНОПКА "ВГОРУ" ---
-                const btnScrollTop = document.getElementById("btn-scroll-top");
-
-                window.onscroll = function () {
-                    // Показуємо кнопку, якщо прокрутили більше 100px
-                    if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-                        btnScrollTop.style.display = "block";
-                    } else {
-                        btnScrollTop.style.display = "none";
-                    }
-                };
-
-                btnScrollTop.addEventListener("click", function () {
-                    // Плавно прокручуємо нагору
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth"
-                    });
-                });
-            });
-    </script>
-
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-        renderMathInElement(document.body, {
-        delimiters: [
-        {left: '$$', right: '$$', display: true}, // Для великих формул по центру
-        {left: '$', right: '$', display: false},  // Для формул у тексті
-        {left: '\\(', right: '\\)', display: false},
-        {left: '\\[', right: '\\]', display: true}
-        ],
-        throwOnError : false // Щоб помилка в одній формулі не ламала всю сторінку
-        });
-        });
-    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+            onload="renderMathInElement(document.body, {
+                delimiters: [
+                    { left: '$$', right: '$$', display: true },
+                    { left: '$', right: '$', display: false },
+                    { left: '\\(', right: '\\)', display: false },
+                    { left: '\\[', right: '\\]', display: true }
+                ],
+                ignoredClasses: ['EasyMDEContainer'],
+                throwOnError: false
+            });"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

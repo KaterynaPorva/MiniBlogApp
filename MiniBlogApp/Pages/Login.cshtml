@@ -1,94 +1,36 @@
 ﻿@page
 @model MiniBlogApp.Pages.LoginModel
 @{
-    Layout = "_Layout";
-    ViewData["Title"] = "Авторизація";
+    ViewData["Title"] = "Вхід";
 }
 
-<style>
-    body {
-        background-color: #5C4033; 
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        width: 100%;
-    }
+<div class="mb-auth">
+    <div class="mb-card p-4 p-md-5">
+        <img class="mb-auth-logo" src="~/img/logo.svg" alt="" />
+        <h1>Вхід до @BlogSettings.Instance.BlogName</h1>
+        <p class="mb-sub">Пишіть пости, ставте лайки та коментуйте</p>
 
-    .login-container {
-        max-width: 400px;
-        margin: 100px auto;
-        background-color: #ffffff;
-        padding: 30px;
-        border-radius: 20px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    }
+        <form method="post" asp-page="/Login">
+            <div class="mb-field">
+                <label class="mb-label" asp-for="Input.Username">Логін</label>
+                <input class="mb-input" asp-for="Input.Username" autocomplete="username" autofocus />
+            </div>
 
-    h2 {
-        text-align: center;
-        margin-bottom: 30px;
-        color: #333;
-    }
+            <div class="mb-field">
+                <label class="mb-label" asp-for="Input.Password">Пароль</label>
+                <input class="mb-input" asp-for="Input.Password" type="password" autocomplete="current-password" />
+            </div>
 
-    label {
-        display: block;
-        margin-bottom: 5px;
-        font-weight: bold;
-    }
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <p class="mb-error" role="alert">@Model.ErrorMessage</p>
+            }
 
-    .form-control {
-        border-radius: 25px;
-        padding: 10px 20px;
-        border: 1px solid #ccc;
-        width: 100%;
-        box-sizing: border-box;
-        margin-bottom: 20px;
-        font-size: 16px;
-    }
+            <button type="submit" class="mb-btn mb-btn-primary mb-btn-lg mb-btn-block mt-2">Увійти</button>
+        </form>
 
-    .btn-login {
-        background-color: #f5f5dc; 
-        color: #333;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 25px;
-        width: 100%;
-        font-weight: bold;
-        cursor: pointer;
-        transition: background-color 0.3s;
-        font-size: 16px;
-    }
-
-        .btn-login:hover {
-            background-color: #e0dcb5; 
-        }
-
-    .error-message {
-        color: red;
-        text-align: center;
-        margin-top: 10px;
-    }
-</style>
-
-<div class="login-container">
-    <h2>Увійти в систему</h2>
-
-    <form method="post" asp-page="/Login">
-        <div>
-            <label>Логін:</label>
-            <input asp-for="Input.Username" class="form-control" />
+        <div class="mb-demo">
+            Демо-акаунти: <code>serhii</code> / <code>1234</code> або <code>maria</code> / <code>qwerty</code>
         </div>
-
-        <div>
-            <label>Пароль:</label>
-            <input asp-for="Input.Password" type="password" class="form-control" />
-        </div>
-
-        <button type="submit" class="btn-login">Увійти</button>
-
-        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
-        {
-            <p class="error-message">@Model.ErrorMessage</p>
-        }
-    </form>
+    </div>
 </div>
-

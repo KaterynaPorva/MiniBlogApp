@@ -1,103 +1,58 @@
 ﻿@page
 @model MiniBlogApp.Pages.LogsModel
 @{
-    Layout = "_Layout";
-    ViewData["Title"] = "Лог дій";
+    ViewData["Title"] = "Журнал дій";
+
+    // Запис має вигляд "[HH:mm:ss] текст" — розділяємо час і текст для гарного відображення
+    static (string Time, string Text) Split(string entry)
+    {
+        if (entry.StartsWith('[') && entry.IndexOf(']') is var end and > 0)
+            return (entry[1..end], entry[(end + 1)..].Trim());
+        return ("", entry);
+    }
 }
 
-<style>
-    body {
-        background-color: #5C4033; 
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        width: 100%;
-    }
-
-    .posts-container {
-        max-width: 800px;
-        margin: 100px auto;
-        padding: 30px;
-        background-color: #ffffff;
-        border-radius: 20px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        color: #333;
-    }
-
-    h2 {
-        text-align: center;
-        margin-bottom: 20px;
-    }
-
-    .links {
-        text-align: center;
-        margin-bottom: 20px;
-    }
-
-        .links a {
-            color: #5C4033;
-            text-decoration: none;
-            font-weight: bold;
-            margin: 0 10px;
+<div class="mb-narrow">
+    <div class="mb-page-head">
+        <div>
+            <h1>Журнал дій</h1>
+            <p>Пости, лайки, коментарі та рішення модерації — найновіші зверху</p>
+        </div>
+        @if (Model.Logs.Any())
+        {
+            <form method="post" asp-page-handler="ClearLogs" class="m-0"
+                  onsubmit="return confirm('Очистити весь журнал?');">
+                <button type="submit" class="mb-btn mb-btn-danger">Очистити журнал</button>
+            </form>
         }
-
-            .links a:hover {
-                text-decoration: underline;
-            }
-
-    ul {
-        list-style-type: disc;
-        padding-left: 20px;
-    }
-
-    form button {
-        border-radius: 25px;
-        padding: 10px 20px;
-        border: none;
-        background-color: #f5f5dc;
-        font-weight: bold;
-        cursor: pointer;
-        transition: background-color 0.3s;
-    }
-
-        form button:hover {
-            background-color: #e0dcb5;
-        }
-
-    p.message {
-        text-align: center;
-        color: green;
-        font-weight: bold;
-    }
-</style>
-
-<div class="posts-container">
-    <h2>Лог дій користувачів</h2>
-
-    <div class="links">
-        <a href="/Index">⬅ На головну</a>
     </div>
-
-    <form method="post" asp-page-handler="ClearLogs" style="margin-bottom:20px; text-align:center;">
-        <button type="submit">🗑 Очистити журнал</button>
-    </form>
 
     @if (TempData["Message"] != null)
     {
-        <p class="message">@TempData["Message"]</p>
+        <div class="mb-verdict mb-3">@TempData["Message"]</div>
     }
 
     @if (!Model.Logs.Any())
     {
-        <p style="text-align:center; font-weight:bold;">Немає жодної дії.</p>
+        <div class="mb-empty">
+            <div class="mb-empty-icon">🧾</div>
+            <h2>Журнал порожній</h2>
+            <p>Тут з'являтимуться дії користувачів і ботів.</p>
+        </div>
     }
     else
     {
-        <ul>
-            @foreach (var log in Model.Logs)
-            {
-                <li>@log</li>
-            }
-        </ul>
+        <div class="mb-card py-2">
+            <ul class="mb-log">
+                @foreach (var entry in Model.Logs)
+                {
+                    var (time, text) = Split(entry);
+                    <li>
+                        <span class="mb-log-time">@time</span>
+                        <span class="mb-log-text">@text</span>
+                    </li>
+                }
+            </ul>
+        </div>
     }
 </div>

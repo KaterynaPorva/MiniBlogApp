@@ -1,210 +1,117 @@
 ﻿@page
 @model MiniBlogApp.Pages.ViewPostModel
 @{
-    Layout = "_Layout";
     ViewData["Title"] = Model.Post?.Title ?? "Пост не знайдено";
+
+    static string Initial(string name) => name.Length > 0 ? name[..1] : "?";
 }
 
-<style>
+<div class="mb-narrow">
+    <a class="mb-back" asp-page="/Index">← До стрічки</a>
 
-    /* ФОН СТОРІНКИ */
-    .page-bg {
-        background: linear-gradient(135deg, #5C4033, #3e2a20);
-        min-height: 100vh;
-        padding-top: 30px;
-    }
-
-    /* КОНТЕЙНЕР */
-    .posts-container {
-        max-width: 800px;
-        margin: 40px auto;
-        padding: 30px;
-        background: #fff;
-        border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    }
-
-    /* СТРІЛКА */
-    .back-link {
-        margin-bottom: 20px;
-    }
-
-        .back-link a {
-            color: #5C4033; /* ВАЖЛИВО */
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-            .back-link a:hover {
-                text-decoration: underline;
-            }
-
-    /* ЗАГОЛОВОК */
-    h1 {
-        text-align: center;
-    }
-
-    .author {
-        text-align: center;
-        color: #777;
-        margin-bottom: 20px;
-    }
-
-    /* КОНТЕНТ */
-    .post-content {
-        line-height: 1.6;
-        margin-bottom: 25px;
-    }
-
-    /* КНОПКИ */
-    .btn-action {
-        background: linear-gradient(135deg, #f5f5dc, #e6e0c9);
-        border: none;
-        padding: 8px 16px;
-        border-radius: 20px;
-        cursor: pointer;
-        font-weight: bold;
-        transition: 0.2s;
-    }
-
-        .btn-action:hover {
-            transform: scale(1.05);
-        }
-
-    /* КОМЕНТАР */
-    .comment-item {
-        background: #fafafa;
-        padding: 12px 15px;
-        border-radius: 12px;
-        margin-bottom: 10px;
-    }
-
-    .comment-author {
-        font-weight: bold;
-        color: #5C4033;
-    }
-
-    .comment-text {
-        margin-top: 5px;
-    }
-
-    /* ВІДПОВІДІ */
-    .replies-container {
-        margin-left: 25px;
-        border-left: 2px solid #ddd;
-        padding-left: 15px;
-        margin-top: 10px;
-    }
-
-    /* ВІДПОВІСТИ */
-    .reply-link {
-        font-size: 0.8em;
-        color: #8B6F47;
-        cursor: pointer;
-    }
-
-        .reply-link:hover {
-            text-decoration: underline;
-        }
-
-    /* ФОРМА */
-    textarea {
-        width: 100%;
-        padding: 10px;
-        border-radius: 10px;
-        border: 1px solid #ccc;
-        margin-top: 8px;
-    }
-
-</style>
-
-<div class="page-bg">
-    <div class="posts-container">
-
-        <!-- СТРІЛКА -->
-        <div class="back-link">
-            <a asp-page="/Index">⬅ Повернутися до всіх постів</a>
+    @if (Model.Post == null)
+    {
+        <div class="mb-empty">
+            <div class="mb-empty-icon">🔎</div>
+            <h2>Пост не знайдено</h2>
+            <p>Можливо, його видалили або він ще на модерації.</p>
+            <a class="mb-btn mb-btn-primary" asp-page="/Index">До стрічки</a>
         </div>
+    }
+    else
+    {
+        var post = Model.Post;
 
-        @if (Model.Post == null)
-        {
-            <h2>Пост не знайдено 😢</h2>
-        }
-        else
-        {
-            <h1>@Model.Post.Title</h1>
-            <p class="author">Автор: @Model.Post.Author</p>
+        <article class="mb-card mb-article">
+            <h1 class="mb-article-title">@post.Title</h1>
 
-            <div class="post-content">
-                @Html.Raw(Model.Post.Content)
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div class="mb-meta">
+                    <span class="mb-avatar">@Initial(post.Author)</span>
+                    <div>
+                        <strong>@post.Author</strong>
+                        <div class="small">@post.CreatedAt.ToString("d MMMM yyyy, HH:mm", new System.Globalization.CultureInfo("uk-UA"))</div>
+                    </div>
+                </div>
+                @if (post.State is not MiniBlogApp.States.PublishedState)
+                {
+                    <partial name="_PostStatus" model="post" />
+                }
             </div>
 
-            <form method="post" asp-page-handler="Like">
-                <input type="hidden" name="id" value="@Model.Post.Id" />
-                <button class="btn-action">❤️ Лайк (@Model.Post.Likes.Count)</button>
+            <div class="post-content">
+                @Html.Raw(post.Content)
+            </div>
+
+            <form method="post" asp-page-handler="Like" class="m-0">
+                <input type="hidden" name="id" value="@post.Id" />
+                <button type="submit" class="mb-like" title="@(Model.Username == null ? "Увійдіть, щоб поставити лайк" : "Поставити лайк")">
+                    ❤️ <span>Подобається</span> <strong>@post.Likes.Count</strong>
+                </button>
             </form>
+        </article>
 
-            <h3>Коментарі (@Model.Post.TotalCommentsCount)</h3>
+        <section class="mb-card mb-comments mt-4" aria-labelledby="comments-title">
+            <h2 id="comments-title">Коментарі <span class="mb-muted">(@post.TotalCommentsCount)</span></h2>
 
-            @foreach (var c in Model.Post.Comments)
+            @if (Model.Username != null)
             {
-                <div class="comment-item">
-                    <div class="comment-author">@c.Author</div>
-                    <div class="comment-text">@c.Text</div>
-
-                    @if (!string.IsNullOrEmpty(Model.Username))
-                    {
-                        <div class="reply-link" onclick="toggleReplyForm(@c.Id)">Відповісти</div>
-
-                        <div id="reply-form-@c.Id" style="display:none;">
-                            <form method="post" asp-page-handler="Comment">
-                                <input type="hidden" name="id" value="@Model.Post.Id" />
-                                <input type="hidden" name="parentCommentId" value="@c.Id" />
-                                <textarea name="commentText" rows="2"></textarea>
-                                <button class="btn-action">Відправити</button>
-                            </form>
-                        </div>
-                    }
-
-                    @if (c.Replies != null && c.Replies.Any())
-                    {
-                        <div class="replies-container">
-                            @foreach (var reply in c.Replies)
-                            {
-                                var r = reply as MiniBlogApp.Models.Comment;
-                                if (r != null)
-                                {
-                                    <div class="comment-item">
-                                        <div class="comment-author">@r.Author</div>
-                                        <div class="comment-text">@r.Text</div>
-                                    </div>
-                                }
-                            }
-                        </div>
-                    }
-                </div>
-            }
-
-            @if (!string.IsNullOrEmpty(Model.Username))
-            {
-                <h4>Додати коментар</h4>
-                <form method="post" asp-page-handler="Comment">
-                    <textarea name="commentText" rows="3"></textarea>
-                    <input type="hidden" name="id" value="@Model.Post.Id" />
-                    <button class="btn-action">Додати</button>
+                <form method="post" asp-page-handler="Comment" class="mb-comment-form mb-3">
+                    <input type="hidden" name="id" value="@post.Id" />
+                    <label class="visually-hidden" for="new-comment">Ваш коментар</label>
+                    <textarea id="new-comment" name="commentText" rows="3" class="mb-textarea" placeholder="Що ви думаєте?" required></textarea>
+                    <button type="submit" class="mb-btn mb-btn-primary">Коментувати</button>
                 </form>
             }
             else
             {
-                <p>Щоб коментувати — <a href="/Login">увійдіть</a></p>
+                <p class="mb-muted"><a asp-page="/Login">Увійдіть</a>, щоб долучитися до обговорення.</p>
             }
-        }
-    </div>
-</div>
 
-<script>
-    function toggleReplyForm(id) {
-        var el = document.getElementById("reply-form-" + id);
-        el.style.display = el.style.display === "block" ? "none" : "block";
+            @if (!post.Comments.Any())
+            {
+                <p class="mb-muted mb-0">Коментарів ще немає — будьте першими.</p>
+            }
+
+            @foreach (var c in post.Comments)
+            {
+                <div class="mb-comment">
+                    <span class="mb-avatar mb-avatar-sm">@Initial(c.Author)</span>
+                    <div class="mb-comment-body">
+                        <div class="mb-comment-author">@c.Author</div>
+                        <div class="mb-comment-text">@c.Text</div>
+
+                        @if (Model.Username != null)
+                        {
+                            <button type="button" class="mb-link-btn" data-reply-toggle="reply-form-@c.Id"
+                                    aria-expanded="false" aria-controls="reply-form-@c.Id">Відповісти</button>
+
+                            <form id="reply-form-@c.Id" method="post" asp-page-handler="Comment" class="mb-reply-form mb-comment-form" hidden>
+                                <input type="hidden" name="id" value="@post.Id" />
+                                <input type="hidden" name="parentCommentId" value="@c.Id" />
+                                <textarea name="commentText" rows="2" class="mb-textarea" placeholder="Відповідь для @c.Author" required></textarea>
+                                <button type="submit" class="mb-btn mb-btn-primary mb-btn-sm">Надіслати</button>
+                            </form>
+                        }
+
+                        @if (c.Replies != null && c.Replies.Any())
+                        {
+                            <div class="mb-replies">
+                                @foreach (var r in c.Replies.OfType<Comment>())
+                                {
+                                    <div class="mb-comment">
+                                        <span class="mb-avatar mb-avatar-sm">@Initial(r.Author)</span>
+                                        <div class="mb-comment-body">
+                                            <div class="mb-comment-author">@r.Author</div>
+                                            <div class="mb-comment-text">@r.Text</div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </section>
     }
-</script>
+</div>

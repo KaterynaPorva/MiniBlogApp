@@ -1,154 +1,81 @@
 ﻿@page
 @model MiniBlogApp.Pages.MyPostsModel
-@using Markdig @{
-    Layout = "_Layout";
+@using Markdig
+@{
     ViewData["Title"] = "Мої пости";
 }
 
-<style>
-    body {
-        background-color: #5C4033;
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        width: 100%;
-    }
-
-    .posts-container {
-        max-width: 800px;
-        margin: 100px auto;
-        padding: 30px;
-        background-color: #ffffff;
-        border-radius: 20px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        color: #333;
-    }
-
-    h2 {
-        text-align: center;
-        margin-bottom: 30px;
-    }
-
-    .links {
-        text-align: center;
-        margin-bottom: 20px;
-    }
-
-        .links a {
-            color: #5C4033;
-            text-decoration: none;
-            font-weight: bold;
-            margin: 0 10px;
-        }
-
-            .links a:hover {
-                text-decoration: underline;
-            }
-
-    .post-card {
-        background-color: #f5f5dc;
-        border-radius: 20px;
-        padding: 20px;
-        margin-bottom: 20px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    }
-
-        .post-card h3 {
-            margin-top: 0;
-        }
-
-        .post-card small {
-            color: #666;
-        }
-
-    .post-actions {
-        margin-top: 10px;
-    }
-
-        .post-actions a,
-        .post-actions button {
-            margin-right: 10px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .post-actions a {
-            color: #333;
-            text-decoration: none;
-        }
-
-            .post-actions a:hover {
-                text-decoration: underline;
-            }
-
-        .post-actions button {
-            background: none;
-            border: none;
-            color: red;
-            padding: 0;
-        }
-
-    .moderation-status {
-        margin: 4px 0 10px;
-        font-size: 0.9em;
-    }
-
-    .verdict-ok {
-        color: #2e7d32;
-    }
-
-    .verdict-rejected {
-        color: #c62828;
-    }
-
-    p.no-posts {
-        text-align: center;
-        font-weight: bold;
-    }
-</style>
-
-<div class="posts-container">
-    <h2>Мої пости</h2>
-
-    <div class="links">
-        <a href="/Index">⬅ На головну</a>
-        <a href="/CreatePost">Створити новий пост</a>
+<div class="mb-narrow">
+    <div class="mb-page-head">
+        <div>
+            <h1>Мої пости</h1>
+            <p>Статус модерації та керування вашими публікаціями</p>
+        </div>
+        <a class="mb-btn mb-btn-primary" asp-page="/CreatePost">＋ Новий пост</a>
     </div>
 
     @if (!Model.MyPosts.Any())
     {
-        <p class="no-posts">У вас ще немає постів.</p>
+        <div class="mb-empty">
+            <div class="mb-empty-icon">✍️</div>
+            <h2>У вас ще немає постів</h2>
+            <p>Напишіть перший — після модерації він з'явиться у стрічці.</p>
+            <a class="mb-btn mb-btn-primary" asp-page="/CreatePost">Написати пост</a>
+        </div>
     }
     else
     {
-        @foreach (var post in Model.MyPosts)
+        @foreach (var post in Model.MyPosts.OrderByDescending(p => p.CreatedAt))
         {
-            <div class="post-card">
-                <h3>@post.Title</h3>
-                <div class="moderation-status">
-                    <strong>@post.GetCurrentStatus()</strong>
-                    @if (post.Moderation is { } verdict)
-                    {
-                        <span class="@(verdict.Approved ? "verdict-ok" : "verdict-rejected")">
-                            — @verdict.Reason <small>(@verdict.Source)</small>
-                        </span>
-                    }
+            <article class="mb-post">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <partial name="_PostStatus" model="post" />
+                    <time class="mb-muted small" datetime="@post.CreatedAt.ToString("s")">@post.CreatedAt.ToString("dd.MM.yyyy, HH:mm")</time>
                 </div>
 
-                <div class="post-content">
+                <h2 class="mb-post-title">
+                    @if (post.IsVisibleInFeed)
+                    {
+                        <a asp-page="/ViewPost" asp-route-id="@post.Id">@post.Title</a>
+                    }
+                    else
+                    {
+                        @post.Title
+                    }
+                </h2>
+
+                <div class="post-content mb-excerpt">
                     @Html.Raw(Markdown.ToHtml(post.Content ?? ""))
                 </div>
 
-                <small>Створено: @post.CreatedAt.ToString("dd.MM.yyyy HH:mm")</small>
+                @if (post.Moderation is { } verdict)
+                {
+                    <div class="mb-verdict @(verdict.Approved ? "" : "mb-verdict-rejected")">
+                        <strong>@(verdict.Approved ? "Модерація пройдена:" : "Причина відхилення:")</strong>
+                        @verdict.Reason
+                        <small>· перевірено: @(verdict.Source.StartsWith("llm") ? "AI-модель" : "правила")</small>
+                    </div>
+                }
+                else if (post.State is MiniBlogApp.States.ModerationState)
+                {
+                    <div class="mb-verdict">⏳ Пост перевіряється — оновіть сторінку за кілька секунд.</div>
+                }
 
-                <div class="post-actions">
-                    <a href="/EditPost?id=@post.Id">✏️ Редагувати</a>
-                    <form method="post" asp-page-handler="Delete" style="display:inline;">
-                        <input type="hidden" name="id" value="@post.Id" />
-                        <button type="submit">🗑️ Видалити</button>
-                    </form>
+                <div class="mb-post-footer">
+                    <div class="mb-stats">
+                        <span title="Лайки">❤️ @post.Likes.Count</span>
+                        <span title="Коментарі">💬 @post.Comments.Sum(c => c.GetTotalCount())</span>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a class="mb-btn mb-btn-ghost mb-btn-sm" asp-page="/EditPost" asp-route-id="@post.Id">✏️ Редагувати</a>
+                        <form method="post" asp-page-handler="Delete" class="m-0"
+                              onsubmit="return confirm('Видалити пост «@post.Title.Replace("'", "’")»?');">
+                            <input type="hidden" name="id" value="@post.Id" />
+                            <button type="submit" class="mb-btn mb-btn-danger mb-btn-sm">Видалити</button>
+                        </form>
+                    </div>
                 </div>
-            </div>
+            </article>
         }
     }
 </div>
