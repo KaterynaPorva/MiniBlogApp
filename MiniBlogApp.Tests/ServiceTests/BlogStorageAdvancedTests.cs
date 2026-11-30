@@ -23,6 +23,9 @@ namespace MiniBlogApp.Tests.ServiceTests
     [Collection("BlogStorageTests")]
     public class BlogStorageAdvancedTests
     {
+        private readonly LoggerService _logger;
+        private readonly IBlogStorage _storage;
+
         private const string Author1 = "u1";
         private const string User1 = "user1";
         private const string Bob = "bob";
@@ -44,8 +47,8 @@ namespace MiniBlogApp.Tests.ServiceTests
          */
         public BlogStorageAdvancedTests()
         {
-            BlogStorage.Posts.Clear();
-            LoggerService.ClearAll();
+            _logger = new LoggerService();
+            _storage = new LoggingBlogStorageDecorator(new ConcurrentBlogStorage(), _logger);
         }
 
         /**
@@ -57,16 +60,16 @@ namespace MiniBlogApp.Tests.ServiceTests
         [Fact]
         public void AddComment_ShouldAddToPostAndLogMessage()
         {
-            var post = BlogStorage.AddPost(Author1, PostTitle, PostContent);
+            var post = _storage.AddPost(new Post { Author = Author1, Title = PostTitle, Content = PostContent });
 
-            BlogStorage.AddComment(post.Id, User1, NiceComment);
+            _storage.AddComment(post.Id, User1, NiceComment);
 
-            var updatedPost = BlogStorage.GetPostById(post.Id);
+            var updatedPost = _storage.GetPostById(post.Id);
             Assert.Single(updatedPost.Comments);
             Assert.Equal(User1, updatedPost.Comments.First().Author);
             Assert.Equal(NiceComment, updatedPost.Comments.First().Text);
 
-            var logs = LoggerService.GetLogs().Select(l => l.GetMessage()).ToList();
+            var logs = _logger.GetLogs();
             Assert.Contains(logs, msg => msg.Contains("залишив коментар"));
         }
 
@@ -79,16 +82,17 @@ namespace MiniBlogApp.Tests.ServiceTests
         [Fact]
         public void AddLike_ShouldLogMessageOnlyOncePerUser()
         {
-            var post = BlogStorage.AddPost(Author1, "T", PostContent);
+            var post = _storage.AddPost(new Post { Author = Author1, Title = "T", Content = PostContent });
 
-            BlogStorage.AddLike(post.Id, Bob);
-            BlogStorage.AddLike(post.Id, Bob);
+            _storage.AddLike(post.Id, Bob);
+            _storage.AddLike(post.Id, Bob);
 
-            var logs = LoggerService.GetLogs().Select(l => l.GetMessage()).ToList();
-            var likeMessages = logs.Where(msg => msg.Contains(Bob) && msg.Contains("лайк")).ToList();
+            var logs = _logger.GetLogs();
+            // Шаблон логу виводить ім'я у верхньому регістрі: "Користувач @BOB ..."
+            var likeMessages = logs.Where(msg => msg.Contains($"@{Bob.ToUpper()}") && msg.Contains("лайк")).ToList();
             Assert.Single(likeMessages);
 
-            Assert.Contains(logs, msg => msg.Contains("створив пост"));
+            Assert.Contains(logs, msg => msg.Contains("створив новий пост"));
         }
 
         /**
@@ -100,12 +104,12 @@ namespace MiniBlogApp.Tests.ServiceTests
         [Fact]
         public void AddPost_ShouldAssignUniqueIdsAndLogMessages()
         {
-            var post1 = BlogStorage.AddPost(Alice, ShortTitle1, ShortContent1);
-            var post2 = BlogStorage.AddPost(Bob, ShortTitle2, ShortContent2);
+            var post1 = _storage.AddPost(new Post { Author = Alice, Title = ShortTitle1, Content = ShortContent1 });
+            var post2 = _storage.AddPost(new Post { Author = Bob, Title = ShortTitle2, Content = ShortContent2 });
 
             Assert.NotEqual(post1.Id, post2.Id);
 
-            var logs = LoggerService.GetLogs().Select(l => l.GetMessage()).ToList();
+            var logs = _logger.GetLogs();
             Assert.Contains(logs, msg => msg.Contains(ShortTitle1));
             Assert.Contains(logs, msg => msg.Contains(ShortTitle2));
         }
@@ -119,11 +123,11 @@ namespace MiniBlogApp.Tests.ServiceTests
         [Fact]
         public void UpdatePost_ShouldChangeContent()
         {
-            var post = BlogStorage.AddPost(Author1, PostTitle, OldContent);
+            var post = _storage.AddPost(new Post { Author = Author1, Title = PostTitle, Content = OldContent });
 
-            BlogStorage.UpdatePost(post.Id, PostTitle, NewContent);
+            _storage.UpdatePost(post.Id, PostTitle, NewContent);
 
-            var updatedPost = BlogStorage.GetPostById(post.Id);
+            var updatedPost = _storage.GetPostById(post.Id);
             Assert.NotNull(updatedPost);
             Assert.Equal(NewContent, updatedPost.Content);
         }
@@ -137,11 +141,11 @@ namespace MiniBlogApp.Tests.ServiceTests
         [Fact]
         public void DeletePost_ShouldRemovePost()
         {
-            var post = BlogStorage.AddPost(Author1, PostTitle, PostContent);
+            var post = _storage.AddPost(new Post { Author = Author1, Title = PostTitle, Content = PostContent });
 
-            BlogStorage.DeletePost(post.Id);
+            _storage.DeletePost(post.Id);
 
-            Assert.Null(BlogStorage.GetPostById(post.Id));
+            Assert.Null(_storage.GetPostById(post.Id));
         }
     }
 }

@@ -7,7 +7,7 @@ namespace MiniBlogApp.Tests.ServiceTests
 {
     /**
      * @file BlogStorageAddLikeTests.cs
-     * @brief Unit tests for BlogStorage.AddLike functionality.
+     * @brief Unit tests for _storage.AddLike functionality.
      * @details Ensures that likes are correctly added to posts, prevents duplicate likes,
      *          and handles the case when the post does not exist.
      *          Tests use in-memory storage and clear logs before each test.
@@ -15,13 +15,16 @@ namespace MiniBlogApp.Tests.ServiceTests
 
     /**
      * @class BlogStorageAddLikeTests
-     * @brief Tests for adding likes to posts in BlogStorage.
+     * @brief Tests for adding likes to posts in _storage.
      * @details Includes tests for adding a first like, preventing duplicate likes,
      *          and ensuring correct behavior when the post ID does not exist.
      */
     [Collection("BlogStorageTests")]
     public class BlogStorageAddLikeTests
     {
+        private readonly LoggerService _logger;
+        private readonly IBlogStorage _storage;
+
         private const string Author = "author1";
         private const string Title = "title1";
         private const string Content = "content1";
@@ -35,8 +38,8 @@ namespace MiniBlogApp.Tests.ServiceTests
          */
         public BlogStorageAddLikeTests()
         {
-            BlogStorage.Posts.Clear();
-            LoggerService.ClearAll();
+            _logger = new LoggerService();
+            _storage = new LoggingBlogStorageDecorator(new ConcurrentBlogStorage(), _logger);
         }
 
         /**
@@ -48,9 +51,9 @@ namespace MiniBlogApp.Tests.ServiceTests
         [Fact]
         public void AddLike_ShouldAddLike_WhenUserHasNotLikedBefore()
         {
-            var post = BlogStorage.AddPost(Author, Title, Content);
+            var post = _storage.AddPost(new Post { Author = Author, Title = Title, Content = Content });
 
-            BlogStorage.AddLike(post.Id, User);
+            _storage.AddLike(post.Id, User);
 
             Assert.Single(post.Likes);
             Assert.Equal(User, post.Likes.First().Username);
@@ -64,10 +67,10 @@ namespace MiniBlogApp.Tests.ServiceTests
         [Fact]
         public void AddLike_ShouldNotAddDuplicateLikes()
         {
-            var post = BlogStorage.AddPost(Author, Title, Content);
-            BlogStorage.AddLike(post.Id, User);
+            var post = _storage.AddPost(new Post { Author = Author, Title = Title, Content = Content });
+            _storage.AddLike(post.Id, User);
 
-            BlogStorage.AddLike(post.Id, User);
+            _storage.AddLike(post.Id, User);
 
             Assert.Single(post.Likes);
             Assert.Equal(User, post.Likes.First().Username);
@@ -82,9 +85,9 @@ namespace MiniBlogApp.Tests.ServiceTests
         [Fact]
         public void AddLike_ShouldDoNothing_WhenPostDoesNotExist()
         {
-            BlogStorage.AddLike(NonExistentPostId, User);
+            _storage.AddLike(NonExistentPostId, User);
 
-            Assert.Empty(BlogStorage.Posts);
+            Assert.Empty(_storage.Posts);
         }
     }
 }
